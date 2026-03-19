@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#0a0f1a"/>
+<title>Gambia Business Center</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0a0f1a;color:#f1f5f9;font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent;font-size:16px;-webkit-text-size-adjust:100%;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#0a0f1a;}::-webkit-scrollbar-thumb{background:#f59e0b55;border-radius:2px;}
+input,select,textarea,button{font-family:inherit;-webkit-appearance:none;}
+img{max-width:100%;}
+.fi{width:100%;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.75rem 1rem;color:#f1f5f9;font-size:16px;outline:none;box-sizing:border-box;transition:border-color 0.2s;}
+.fi:focus{border-color:#f59e0b99;}
+.ft{width:100%;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.75rem 1rem;color:#f1f5f9;font-size:16px;outline:none;resize:vertical;box-sizing:border-box;}
+.ft:focus{border-color:#f59e0b99;}
+.fs{width:100%;background:#1e293b;border:1.5px solid rgba(255,255,255,0.1);border-radius:8px;padding:0.75rem 1rem;color:#f1f5f9;font-size:16px;outline:none;box-sizing:border-box;}
+.fg{margin-bottom:1rem;}
+.lb{display:block;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:#94a3b8;margin-bottom:0.35rem;}
+.btn{display:inline-block;padding:0.7rem 1.4rem;font-weight:bold;font-size:0.8rem;letter-spacing:0.06em;text-transform:uppercase;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:opacity 0.15s;min-height:44px;touch-action:manipulation;}
+.btn:active{opacity:0.8;}
+.btn-gold{background:#f59e0b;color:#0a0f1a;border-color:#f59e0b;}
+.btn-green{background:#10b981;color:#0a0f1a;border-color:#10b981;}
+.btn-red{background:#ef4444;color:#fff;border-color:#ef4444;}
+.btn-blue{background:#3b82f6;color:#fff;border-color:#3b82f6;}
+.btn-purple{background:#8b5cf6;color:#fff;border-color:#8b5cf6;}
+.btn-outline{background:transparent;color:#f59e0b;border-color:#f59e0b;}
+.btn-outline-muted{background:transparent;color:#94a3b8;border-color:#94a3b8;}
+.btn-wa{background:#25D36622;color:#25D366;border-color:#25D36655;}
+.btn-full{width:100%;display:block;text-align:center;}
+.card{background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:10px;overflow:hidden;}
+.ibox{background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.22);border-radius:8px;padding:1rem 1.1rem;margin-bottom:1rem;}
+.badge{display:inline-block;padding:0.18rem 0.65rem;border-radius:99px;font-size:0.62rem;font-weight:bold;letter-spacing:0.1em;text-transform:uppercase;}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;}
+.modal-box{background:#111827;border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:1.5rem;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;}
+.upload-box{border:2px dashed rgba(245,158,11,0.4);border-radius:10px;padding:1.5rem;text-align:center;cursor:pointer;background:rgba(245,158,11,0.04);}
+.nav{background:#0d1420;border-bottom:1px solid rgba(255,255,255,0.07);position:sticky;top:0;z-index:200;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;height:62px;}
+.tabs{background:#0d1420;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;overflow-x:auto;white-space:nowrap;}
+.tab{background:none;border:none;color:#94a3b8;font-size:0.72rem;padding:0.7rem 0.85rem;cursor:pointer;border-bottom:2px solid transparent;flex-shrink:0;}
+.tab.active{color:#f59e0b;border-bottom-color:#f59e0b;font-weight:bold;}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:1rem;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;}
+.stat-card{background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:0.85rem 0.5rem;text-align:center;}
+.pay-opt{flex:1;padding:0.9rem;border-radius:8px;cursor:pointer;text-align:center;border:2px solid rgba(255,255,255,0.07);background:transparent;transition:all 0.15s;}
+.pay-opt.selected-online{border-color:#3b82f6;background:rgba(59,130,246,0.12);}
+.pay-opt.selected-cash{border-color:#10b981;background:rgba(16,185,129,0.12);}
+
+.hidden{display:none!important;}
+.page{display:none;}.page.active{display:block;}
+.row{display:flex;gap:0.75rem;align-items:center;}
+.sep{border:none;border-top:1px solid rgba(255,255,255,0.06);margin:0.75rem 0;}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:#10b981;color:#fff;padding:0.65rem 1.5rem;border-radius:8px;font-weight:bold;font-size:0.85rem;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.5);white-space:nowrap;pointer-events:none;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div style="display:flex;align-items:center;gap:0.6rem;cursor:pointer" onclick="handleLogoTap()">
+    <span style="font-size:1.5rem">🛒</span>
+    <div>
+      <div id="navTitle" style="font-size:0.95rem;font-weight:900;color:#f59e0b">Gambia Business Center</div>
+      <div style="font-size:0.55rem;color:#94a3b8;letter-spacing:0.15em;text-transform:uppercase">The Gambia</div>
+    </div>
+  </div>
+  <div id="navBtns" style="display:flex;gap:0.4rem;align-items:center"></div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div id="appRoot"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const FIREBASE_URL = "https://gambiabc-b61ae-default-rtdb.firebaseio.com";
+const KEY = "gbc_v6";
+
+// ── FIREBASE SYNC ─────────────────────────────────────────────────────────────
+async function firebaseGet(path){
+  try{
+    const r=await fetch(FIREBASE_URL+path+".json");
+    if(!r.ok)return null;
+    return await r.json();
+  }catch{return null;}
+}
+
+async function firebaseSet(path,data){
+  try{
+    await fetch(FIREBASE_URL+path+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    return true;
+  }catch{return false;}
+}
+
+async function firebasePush(path,data){
+  try{
+    const r=await fetch(FIREBASE_URL+path+".json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    return await r.json();
+  }catch{return false;}
+}
+
+async function firebaseDelete(path){
+  try{
+    await fetch(FIREBASE_URL+path+".json",{method:"DELETE"});
+    return true;
+  }catch{return false;}
+}
+
+// Load data: try Firebase first, fallback to localStorage
+async function loadFromFirebase(){
+  try{
+    const d=await firebaseGet("/gbc");
+    if(d && d.settings){
+      d.settings.waveNumber="+220 6258096";
+      localStorage.setItem(KEY,JSON.stringify(d));
+      return d;
+    }
+  }catch{}
+  return null;
+}
+
+// Save to both Firebase and localStorage
+async function saveToFirebase(d){
+  try{
+    d.settings.waveNumber="+220 6258096";
+    localStorage.setItem(KEY,JSON.stringify(d));
+    await firebaseSet("/gbc",d);
+  }catch{
+    localStorage.setItem(KEY,JSON.stringify(d));
+  }
+}
+
+// Show loading spinner
+function showLoading(){
+  let el=document.getElementById("loadingEl");
+  if(!el){
+    el=document.createElement("div");
+    el.id="loadingEl";
+    el.style.cssText="position:fixed;inset:0;background:rgba(10,15,26,0.95);z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;";
+    el.innerHTML='<div style="font-size:2.5rem;margin-bottom:1rem">🛒</div><div style="color:#f59e0b;font-weight:bold;font-size:1rem;margin-bottom:0.5rem">Loading...</div><div style="color:#94a3b8;font-size:0.82rem">Connecting to database</div>';
+    document.body.appendChild(el);
+  }
+  el.style.display="flex";
+}
+
+function hideLoading(){
+  const el=document.getElementById("loadingEl");
+  if(el)el.style.display="none";
+}
+
+
+// Admin secret tap counter
+let adminTapCount=0; let adminTapTimer=null;
+function handleLogoTap(){
+  goHome();
+  adminTapCount++;
+  clearTimeout(adminTapTimer);
+  adminTapTimer=setTimeout(()=>adminTapCount=0,3000);
+  if(adminTapCount>=5){adminTapCount=0;goView("admin-login");toast("🔐 Admin Access","#f59e0b");}
+}
+
+// Notification badge for admin
+function getNotifCount(){
+  const d=loadData();
+  return (d.sellerApplications||[]).filter(a=>a.status==="pending").length +
+         (d.restaurantApplications||[]).filter(a=>a.status==="pending").length;
+}
+
+const DEFAULT = {
+  adminPassword:"gbc2026",
+  settings:{appName:"Gambia Business Center",tagline:"Your #1 Marketplace in The Gambia",waveNumber:"+220 6258096",bankDetails:"Bank Transfer — Account: XXXXXXXXXX — Name: GBC Admin",listingFee:"200",restaurantFee:"150",deliveryNote:"Delivery available across The Gambia."},
+  sellers:[
+    {id:1,name:"Amie Jallow",phone:"+220 771 0001",email:"",shopName:"Amie's Fashion Hub",category:"Clothes & Fashion",status:"approved",paymentMethod:"Wave",paymentRef:"GBC-AMI4827",waveNumber:"+220 771 0001",joinDate:"2026-03-01",avatar:"",acceptsOnline:true,acceptsCash:true,agreedTerms:true},
+    {id:2,name:"Tech Banjul",phone:"+220 772 0002",email:"",shopName:"Tech Banjul Store",category:"Electronics",status:"approved",paymentMethod:"Wave",paymentRef:"GBC-TEC9321",waveNumber:"+220 772 0002",joinDate:"2026-03-05",avatar:"",acceptsOnline:true,acceptsCash:false,agreedTerms:true},
+  ],
+  restaurants:[
+    {id:1,name:"Amie's Kitchen",ownerName:"Amie Sowe",phone:"+220 779 1234",location:"Serrekunda, Westfield Area",locationLink:"https://maps.google.com/?q=13.4549,16.5790",cuisine:"Gambian & African",status:"approved",paymentRef:"GBC-REST1234",joinDate:"2026-03-10",avatar:"",openTime:"08:00",closeTime:"22:00",deliveryOption:"both",description:"Authentic Gambian dishes made fresh daily. Try our benachin and domoda!",menu:[
+      {id:1,name:"Benachin (Jollof Rice)",price:"150",desc:"Traditional one-pot rice dish",img:""},
+      {id:2,name:"Domoda",price:"120",desc:"Peanut butter stew with rice",img:""},
+      {id:3,name:"Yassa Chicken",price:"200",desc:"Marinated chicken with onion sauce",img:""},
+    ]},
+  ],
+  products:[
+    {id:1,sellerId:1,sellerName:"Amie's Fashion Hub",name:"Traditional Kaftan (Blue)",price:"850",category:"Clothes & Fashion",img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80",desc:"Handmade traditional Gambian kaftan in beautiful blue fabric.",stock:5,status:"active"},
+    {id:2,sellerId:2,sellerName:"Tech Banjul Store",name:"Samsung Galaxy A15",price:"12500",category:"Electronics",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80",desc:"Brand new Samsung Galaxy A15 128GB with charger and warranty.",stock:8,status:"active"},
+  ],
+  orders:[
+    {id:1,buyerName:"Lamin Touray",buyerPhone:"+220 775 1234",buyerAddress:"Serrekunda, Pipeline Road, House 12",productId:2,productName:"Samsung Galaxy A15",price:"12500",sellerId:2,sellerName:"Tech Banjul Store",status:"delivered",paymentType:"online",date:"2026-03-15",deliveredDate:"2026-03-17"},
+  ],
+  restaurantApplications:[],
+  complaints:[],returns:[],deleteRequests:[],sellerApplications:[],
+};
+
+function loadData(){
+  try{
+    const r=localStorage.getItem(KEY);
+    if(r){
+      const parsed=JSON.parse(r);
+      parsed.settings.waveNumber="+220 6258096";
+      return parsed;
+    }
+  }catch{}
+  return JSON.parse(JSON.stringify(DEFAULT));
+}
+
+function getData(){ return loadData(); }
+function sanitize(str){
+  if(typeof str!=="string") return str;
+  return str.replace(/<script/gi,"").replace(/javascript:/gi,"").replace(/on\w+=/gi,"");
+}
+
+function saveData(d){
+  // Protect wave number always
+  d.settings.waveNumber="+220 6258096";
+  // Sanitize all text fields to prevent injection
+  try{
+    const clean=JSON.parse(JSON.stringify(d, (k,v)=>typeof v==="string"?sanitize(v):v));
+    localStorage.setItem(KEY,JSON.stringify(clean));
+    fetch(FIREBASE_URL+"/gbc.json",{
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(clean)
+    }).catch(()=>{});
+  }catch{
+    localStorage.setItem(KEY,JSON.stringify(d));
+  }
+}
+function getData(){return loadData();}
+function setData(fn){const d=loadData();fn(d);saveData(d);return d;}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(msg,color="#10b981"){
+  let el=document.getElementById("toastEl");
+  if(!el){el=document.createElement("div");el.id="toastEl";el.className="toast";document.body.appendChild(el);}
+  el.textContent=msg;el.style.background=color;el.style.display="block";
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display="none",2800);
+}
+function genCode(name){
+  const ini=name.trim().split(" ").map(w=>w[0]||"").join("").toUpperCase().slice(0,3)||"GBC";
+  return `GBC-${ini}${Math.floor(1000+Math.random()*9000)}`;
+}
+function daysDiff(dateStr){if(!dateStr)return 999;return Math.floor((new Date()-new Date(dateStr))/(864e5));}
+function today(){return new Date().toISOString().slice(0,10);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function badge(label,color){return `<span class="badge" style="background:${color}22;color:${color};border:1px solid ${color}44">${esc(label)}</span>`;}
+function btn(label,cls,onclick,extraStyle=""){return `<button class="btn ${cls}" onclick="${onclick}" style="${extraStyle}">${label}</button>`;}
+function fmtPrice(p){return "D "+Number(p).toLocaleString();}
+function waLink(phone,msg){return `https://wa.me/${phone.replace(/\s+/g,"").replace(/^\+/,"")}?text=${encodeURIComponent(msg)}`;}
+function buildWAMsg(seller,appName){
+  return `🎉 Congratulations ${seller.name}!\n\nYour shop *${seller.shopName}* has been APPROVED on *${appName}*!\n\n✅ YOUR LOGIN DETAILS:\n📱 Phone: ${seller.phone}\n🔑 Secret Code: *${seller.paymentRef}*\n\n👉 HOW TO LOGIN:\n1. Open the GBC app\n2. Tap "Seller Login"\n3. Enter your phone + secret code\n\n⚠️ Keep your code PRIVATE. Do not share it.\n\nWelcome to GBC! 🛒`;}
+
+const CATS=["Clothes & Fashion","Electronics","Food & Groceries","Furniture & Home","Accessories","Fruits & Vegetables","Cosmetics & Beauty","Books & Education","Sports & Fitness","Other"];
+const SC={approved:"#10b981",pending:"#f59e0b",rejected:"#ef4444",delivered:"#10b981",cancelled:"#ef4444",open:"#ef4444",resolved:"#10b981",processing:"#3b82f6","out for delivery":"#f59e0b","return pending":"#8b5cf6","return approved":"#10b981","return rejected":"#ef4444",active:"#10b981"};
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+let STATE={view:"shop",shopTab:"products",adminLoggedIn:false,sellerLoggedIn:null,restaurantLoggedIn:null,adminSection:"dashboard",sellerSection:"products",restaurantSection:"menu",filterCat:"All",searchQ:"",selectedProduct:null,selectedRestaurant:null,showOrderForm:false,productForm:null,menuForm:null,appStep:1,restStep:1,modal:null};
+
+// Security: session timeout
+let lastActivity=Date.now();
+let sessionTimer=null;
+function resetActivityTimer(){
+  lastActivity=Date.now();
+  clearTimeout(sessionTimer);
+  sessionTimer=setTimeout(()=>{
+    if(STATE.adminLoggedIn){
+      STATE.adminLoggedIn=false;
+      STATE.view="shop";
+      render();
+      toast("Admin session expired for security.","#ef4444");
+    }
+  },1800000); // 30 minutes
+}
+document.addEventListener("click",resetActivityTimer);
+document.addEventListener("keypress",resetActivityTimer);
+
+function render(){
+  try{
+    const d=getData();
+    updateNav(d);
+    const root=document.getElementById("appRoot");
+    if(!root) return;
+    if(STATE.view==="shop") root.innerHTML=renderShop(d);
+    else if(STATE.view==="seller-register") root.innerHTML=renderSellerRegister(d);
+    else if(STATE.view==="seller-login") root.innerHTML=renderSellerLogin();
+    else if(STATE.view==="seller-portal"&&STATE.sellerLoggedIn) root.innerHTML=renderSellerPortal(d);
+    else if(STATE.view==="restaurant-register") root.innerHTML=renderRestaurantRegister(d);
+    else if(STATE.view==="restaurant-login") root.innerHTML=renderRestaurantLogin();
+    else if(STATE.view==="restaurant-portal"&&STATE.restaurantLoggedIn) root.innerHTML=renderRestaurantPortal(d);
+    else if(STATE.view==="admin-login") root.innerHTML=renderAdminLogin();
+    else if(STATE.view==="admin"&&STATE.adminLoggedIn===true) root.innerHTML=renderAdminPanel(d);
+    else root.innerHTML=renderShop(d);
+    if(STATE.modal) showModal(STATE.modal,d);
+    else closeModal();
+  }catch(e){
+    console.error("Render error:",e);
+  }
+}
+
+function updateNav(d){
+  document.getElementById("navTitle").textContent=d.settings.appName;
+  const nb=document.getElementById("navBtns");
+  if(STATE.adminLoggedIn){
+    const notifCount=getNotifCount();
+    const badge2=notifCount>0?`<span style="background:#ef4444;color:#fff;border-radius:99px;font-size:0.6rem;font-weight:bold;padding:0.1rem 0.4rem;margin-left:0.3rem">${notifCount}</span>`:"";
+    nb.innerHTML=`<span style="color:#f59e0b;font-size:0.72rem;font-weight:bold">👑 Admin${badge2}</span> ${btn("Panel","btn-outline","goAdmin()",'padding:0.35rem 0.65rem;font-size:0.62rem')}`;
+  } else if(STATE.restaurantLoggedIn){
+    const r=STATE.restaurantLoggedIn;
+    nb.innerHTML=`<span style="color:#f59e0b;font-size:0.72rem;font-weight:bold;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🍽 ${esc(r.name)}</span> ${btn("Portal","btn-outline","goView('restaurant-portal')",'padding:0.35rem 0.65rem;font-size:0.62rem')}`;
+  } else if(STATE.sellerLoggedIn){
+    const s=STATE.sellerLoggedIn;
+    nb.innerHTML=`<span style="color:#f59e0b;font-size:0.72rem;font-weight:bold;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🏪 ${esc(s.shopName)}</span> ${btn("Shop","btn-outline","goSellerPortal()",'padding:0.35rem 0.65rem;font-size:0.62rem')}`;
+  } else {
+    nb.innerHTML=`${btn("Sell","btn-outline","goView('seller-register')",'padding:0.35rem 0.7rem;font-size:0.65rem')} ${btn("Login","btn-outline","goView('seller-login')",'padding:0.35rem 0.7rem;font-size:0.65rem')}`;
+  }
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────────────────────
+function goHome(){STATE.view="shop";STATE.modal=null;render();}
+function goView(v){STATE.view=v;STATE.modal=null;render();}
+function goAdmin(){STATE.view="admin";render();}
+function goSellerPortal(){STATE.view="seller-portal";render();}
+function setAdminSection(s){STATE.adminSection=s;render();}
+function setSellerSection(s){STATE.sellerSection=s;render();}
+
+// ── SHOP ──────────────────────────────────────────────────────────────────────
+function renderShop(d){
+  const allCats=["All",...CATS];
+  const approved=d.sellers.filter(s=>s.status==="approved");
+  const active=d.products.filter(p=>p.status==="active"&&approved.find(s=>s.id===p.sellerId));
+  const filtered=active.filter(p=>{
+    const catOk=STATE.filterCat==="All"||p.category===STATE.filterCat;
+    const qOk=!STATE.searchQ||p.name.toLowerCase().includes(STATE.searchQ.toLowerCase())||p.sellerName.toLowerCase().includes(STATE.searchQ.toLowerCase());
+    return catOk&&qOk;
+  });
+  const approvedRests=(d.restaurants||[]).filter(r=>r.status==="approved");
+  const filteredRests=approvedRests.filter(r=>!STATE.searchQ||r.name.toLowerCase().includes(STATE.searchQ.toLowerCase())||r.cuisine.toLowerCase().includes(STATE.searchQ.toLowerCase()));
+
+  const catBtns=allCats.map(c=>{
+    const isActive=STATE.filterCat===c&&STATE.shopTab==="products";
+    return `<button onclick="setFilter('${c.replace(/'/g,"\\'")}');" style="padding:0.35rem 0.75rem;background:${isActive?"#f59e0b":"rgba(255,255,255,0.05)"};color:${isActive?"#0a0f1a":"#94a3b8"};border:1px solid ${isActive?"#f59e0b":"rgba(255,255,255,0.07)"};border-radius:99px;font-size:0.68rem;cursor:pointer;font-weight:${isActive?"bold":"normal"};white-space:nowrap">${c}</button>`;
+  }).join("");
+
+  const productCards=filtered.length===0?`<div style="text-align:center;color:#94a3b8;padding:4rem">No products found.</div>`:
+    filtered.map(p=>{
+      const seller=d.sellers.find(s=>s.id===p.sellerId);
+      const img=p.img?`<img src="${esc(p.img)}" onerror="this.src=''" alt="${esc(p.name)}" style="width:100%;height:150px;object-fit:cover;display:block">`:`<div style="width:100%;height:150px;background:#1e293b;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.8rem">No Photo</div>`;
+      const payBadges=(seller?.acceptsCash?`<span style="font-size:0.58rem;background:#10b98122;color:#10b981;padding:0.1rem 0.4rem;border-radius:4px">💵 Cash</span>`:"")+(seller?.acceptsOnline?`<span style="font-size:0.58rem;background:#3b82f622;color:#3b82f6;padding:0.1rem 0.4rem;border-radius:4px">📱 Wave</span>`:"");
+      return `<div class="card" onclick="openProduct(${p.id})" style="cursor:pointer">${img}<div style="padding:0.75rem"><div style="font-size:0.58rem;color:#f59e0b;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.2rem">${esc(p.category)}</div><div style="font-weight:bold;color:#f1f5f9;font-size:0.88rem;margin-bottom:0.2rem;line-height:1.3">${esc(p.name)}</div><div style="font-size:0.72rem;color:#94a3b8;margin-bottom:0.35rem">by ${esc(p.sellerName)}</div><div style="font-weight:900;color:#f59e0b;font-size:1rem;margin-bottom:0.3rem">${fmtPrice(p.price)}</div><div style="display:flex;gap:0.3rem;flex-wrap:wrap">${payBadges}</div></div></div>`;
+    }).join("");
+
+  const restCards=filteredRests.length===0?`<div style="text-align:center;color:#94a3b8;padding:4rem">No restaurants yet.</div>`:
+    filteredRests.map(r=>{
+      const isOpen=isRestOpen(r);
+      const delivBadge=r.deliveryOption==="delivery"?`<span style="font-size:0.58rem;background:#8b5cf622;color:#8b5cf6;padding:0.1rem 0.4rem;border-radius:4px">🚚 Delivery</span>`:r.deliveryOption==="pickup"?`<span style="font-size:0.58rem;background:#f59e0b22;color:#f59e0b;padding:0.1rem 0.4rem;border-radius:4px">🏃 Pickup</span>`:`<span style="font-size:0.58rem;background:#8b5cf622;color:#8b5cf6;padding:0.1rem 0.4rem;border-radius:4px">🚚 Delivery</span><span style="font-size:0.58rem;background:#f59e0b22;color:#f59e0b;padding:0.1rem 0.4rem;border-radius:4px;margin-left:0.2rem">🏃 Pickup</span>`;
+      const avatar=r.avatar?`<img src="${esc(r.avatar)}" onerror="this.src=''" style="width:100%;height:150px;object-fit:cover;display:block">`:`<div style="width:100%;height:150px;background:linear-gradient(135deg,#1a2f1a,#0d1f35);display:flex;align-items:center;justify-content:center;font-size:3rem">🍽</div>`;
+      return `<div class="card" onclick="openRestaurant(${r.id})" style="cursor:pointer">${avatar}<div style="padding:0.75rem"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.2rem"><div style="font-weight:bold;color:#f1f5f9;font-size:0.9rem">${esc(r.name)}</div><span style="font-size:0.62rem;background:${isOpen?"#10b98122":"#ef444422"};color:${isOpen?"#10b981":"#ef4444"};padding:0.15rem 0.45rem;border-radius:99px;font-weight:bold">${isOpen?"🟢 Open":"🔴 Closed"}</span></div><div style="font-size:0.72rem;color:#f59e0b;margin-bottom:0.25rem">🍴 ${esc(r.cuisine)}</div><div style="font-size:0.7rem;color:#94a3b8;margin-bottom:0.35rem">📍 ${esc(r.location)}</div><div style="font-size:0.7rem;color:#94a3b8;margin-bottom:0.4rem">⏰ ${r.openTime} – ${r.closeTime}</div><div style="display:flex;gap:0.3rem;flex-wrap:wrap">${delivBadge}</div></div></div>`;
+    }).join("");
+
+  const shopTabHtml=`<div style="background:#0d1420;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;padding:0 1rem">
+    <button onclick="STATE.shopTab='products';render()" style="background:none;border:none;color:${STATE.shopTab==="products"?"#f59e0b":"#94a3b8"};font-size:0.78rem;padding:0.7rem 1rem;cursor:pointer;border-bottom:2px solid ${STATE.shopTab==="products"?"#f59e0b":"transparent"};font-weight:${STATE.shopTab==="products"?"bold":"normal"}">🛒 Shop (${active.length})</button>
+    <button onclick="STATE.shopTab='restaurants';render()" style="background:none;border:none;color:${STATE.shopTab==="restaurants"?"#f59e0b":"#94a3b8"};font-size:0.78rem;padding:0.7rem 1rem;cursor:pointer;border-bottom:2px solid ${STATE.shopTab==="restaurants"?"#f59e0b":"transparent"};font-weight:${STATE.shopTab==="restaurants"?"bold":"normal"}">🍽 Restaurants (${approvedRests.length})</button>
+  </div>`;
+
+  return `
+  <div style="background:linear-gradient(135deg,#0d1f35,#1a2f1a);padding:2.5rem 1.25rem 2rem;text-align:center;border-bottom:1px solid rgba(245,158,11,0.2)">
+    <div style="font-size:2.5rem;margin-bottom:0.5rem">🛒</div>
+    <h1 style="font-size:clamp(1.5rem,5vw,2.5rem);font-weight:900;color:#f59e0b;margin-bottom:0.4rem">${esc(d.settings.appName)}</h1>
+    <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:1.25rem">${esc(d.settings.tagline)}</p>
+    <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap">
+      ${btn("Sell on GBC","btn-gold","goView('seller-register')")}
+      ${btn("Seller Login","btn-outline","goView('seller-login')")}
+      <button class="btn" onclick="goView('restaurant-register')" style="background:#e85d04;color:#fff;border-color:#e85d04;font-size:0.72rem">🍽 Register Restaurant</button>
+      <button class="btn" onclick="goView('restaurant-login')" style="background:transparent;color:#e85d04;border-color:#e85d04;font-size:0.72rem">🍽 Restaurant Login</button>
+    </div>
+    <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-top:0.5rem">
+      <button class="btn btn-outline-muted" onclick="openModal('complaints')" style="font-size:0.65rem;border-color:#ef4444;color:#ef4444">📢 Complaints</button>
+      <button class="btn btn-outline-muted" onclick="openModal('cancel')" style="font-size:0.65rem">❌ Cancel Order</button>
+      <button class="btn btn-outline-muted" onclick="openModal('return')" style="font-size:0.65rem;border-color:#8b5cf6;color:#8b5cf6">🔄 Return Order</button>
+    </div>
+  </div>
+  ${shopTabHtml}
+  <div style="background:#0d1420;padding:0.85rem 1rem;border-bottom:1px solid rgba(255,255,255,0.07);position:sticky;top:62px;z-index:50">
+    <input class="fi" placeholder="🔍 Search ${STATE.shopTab==="restaurants"?"restaurants":"products"}..." value="${esc(STATE.searchQ)}" oninput="setSearch(this.value)" style="margin-bottom:${STATE.shopTab==="products"?"0.6rem":"0"}">
+    ${STATE.shopTab==="products"?`<div style="display:flex;gap:0.35rem;flex-wrap:wrap;overflow-x:auto">${catBtns}</div>`:""}
+  </div>
+  <div style="max-width:1100px;margin:0 auto;padding:1.5rem 1rem">
+    ${STATE.shopTab==="products"?`<div class="grid2">${productCards}</div>`:
+    `<div class="grid2">${restCards}</div>`}
+    <div style="margin-top:1.5rem;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:0.85rem;display:flex;gap:0.6rem">
+      <span style="font-size:1.2rem">🚚</span>
+      <div><div style="color:#10b981;font-weight:bold;font-size:0.85rem;margin-bottom:0.15rem">Delivery Available</div><div style="color:#94a3b8;font-size:0.78rem">${esc(d.settings.deliveryNote)}</div></div>
+    </div>
+    <div style="margin-top:3rem;text-align:center;padding-bottom:2rem">
+      <span onclick="goView('admin-login')" style="color:#0a0f1a;font-size:0.6rem;cursor:pointer;user-select:none;padding:1rem">.</span>
+    </div>
+
+  </div>`;
+}
+
+function setFilter(c){STATE.filterCat=c;render();}
+function setSearch(v){STATE.searchQ=v;render();}
+
+// ── PRODUCT DETAIL MODAL ──────────────────────────────────────────────────────
+function openProduct(id){STATE.selectedProduct=id;STATE.showOrderForm=false;STATE.modal="product";render();}
+
+function renderProductModal(d){
+  const p=d.products.find(x=>x.id===STATE.selectedProduct);if(!p)return"";
+  const seller=d.sellers.find(s=>s.id===p.sellerId);
+  const img=p.img?`<img src="${esc(p.img)}" onerror="this.src=''" alt="${esc(p.name)}" style="width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:1rem">`:`<div style="width:100%;height:140px;background:#1e293b;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8;margin-bottom:1rem">No Photo</div>`;
+  if(STATE.showOrderForm) return renderOrderForm(p,seller,d);
+  return `${img}
+    ${badge(p.category,"#f59e0b")}
+    <h2 style="color:#f1f5f9;font-size:1.2rem;margin:0.5rem 0 0.25rem;font-weight:bold">${esc(p.name)}</h2>
+    <div style="color:#94a3b8;font-size:0.8rem;margin-bottom:0.5rem">Sold by <strong style="color:#f59e0b">${esc(p.sellerName)}</strong></div>
+    <div style="font-size:1.4rem;font-weight:900;color:#f59e0b;margin-bottom:0.5rem">${fmtPrice(p.price)}</div>
+    <p style="color:#cbd5e1;line-height:1.7;font-size:0.88rem;margin-bottom:0.75rem">${esc(p.desc)}</p>
+    <div style="color:#94a3b8;font-size:0.75rem;margin-bottom:0.75rem">Stock: <strong style="color:#f1f5f9">${p.stock}</strong></div>
+    <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap">
+      ${seller?.acceptsCash?`<span style="font-size:0.75rem;background:rgba(16,185,129,0.15);color:#10b981;padding:0.3rem 0.7rem;border-radius:6px;border:1px solid rgba(16,185,129,0.4)">💵 Cash on Delivery</span>`:""}
+      ${seller?.acceptsOnline?`<span style="font-size:0.75rem;background:rgba(59,130,246,0.15);color:#3b82f6;padding:0.3rem 0.7rem;border-radius:6px;border:1px solid rgba(59,130,246,0.4)">📱 Wave Payment</span>`:""}
+    </div>
+    <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);border-radius:6px;padding:0.5rem 0.75rem;font-size:0.75rem;color:#cbd5e1;margin-bottom:1rem">🔄 2-day return policy after delivery</div>
+    <div style="display:flex;gap:0.75rem">
+      ${btn("🛒 Order Now","btn-gold","startOrder()",'flex:1')}
+      ${btn("Back","btn-outline","closeModal()")}
+    </div>`;
+}
+
+function startOrder(){STATE.showOrderForm=true;render();}
+
+function renderOrderForm(p,seller,d){
+  const waveNum=seller?.waveNumber||d.settings.waveNumber;
+  return `<h3 style="color:#f59e0b;font-size:1.1rem;margin-bottom:1rem;font-weight:bold">📦 Place Your Order</h3>
+    <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:6px;padding:0.65rem 0.9rem;margin-bottom:1rem;display:flex;justify-content:space-between">
+      <span style="color:#f1f5f9;font-size:0.85rem">${esc(p.name)}</span>
+      <span style="color:#f59e0b;font-weight:bold">${fmtPrice(p.price)}</span>
+    </div>
+    <div class="fg"><label class="lb">Your Full Name *</label><input class="fi" id="oName" placeholder="e.g. Lamin Touray"></div>
+    <div class="fg"><label class="lb">Phone Number *</label><input class="fi" id="oPhone" placeholder="+220 7XX XXXX" type="tel"></div>
+    <div class="fg"><label class="lb">Full Delivery Address *</label><textarea class="ft" id="oAddr" placeholder="Street, Area, Town — be specific" rows="3"></textarea></div>
+    <div class="fg"><label class="lb">Note (optional)</label><textarea class="ft" id="oNote" placeholder="Any special instructions..." rows="2"></textarea></div>
+    <div class="fg">
+      <label class="lb">Payment Method *</label>
+      <div style="display:flex;gap:0.75rem">
+        ${seller?.acceptsOnline?`<div class="pay-opt" id="payOnline" onclick="selectPay('online')" style="flex:1"><div style="font-size:1.5rem;margin-bottom:0.25rem">📱</div><div style="font-weight:bold;font-size:0.8rem;color:#94a3b8">Online — Wave</div><div style="font-size:0.65rem;color:#94a3b8">Pay via Wave</div></div>`:""}
+        ${seller?.acceptsCash?`<div class="pay-opt" id="payCash" onclick="selectPay('cash')" style="flex:1"><div style="font-size:1.5rem;margin-bottom:0.25rem">💵</div><div style="font-weight:bold;font-size:0.8rem;color:#94a3b8">Cash on Delivery</div><div style="font-size:0.65rem;color:#94a3b8">Pay when received</div></div>`:""}
+      </div>
+      <div id="payInfo" style="margin-top:0.75rem"></div>
+    </div>
+    <div style="display:flex;gap:0.75rem">
+      ${btn("✓ Confirm Order","btn-green","confirmOrder("+p.id+")",'flex:1')}
+      ${btn("Back","btn-outline","STATE.showOrderForm=false;render()")}
+    </div>`;
+}
+
+let selectedPayType="";
+function selectPay(type){
+  selectedPayType=type;
+  const d=getData();
+  const p=d.products.find(x=>x.id===STATE.selectedProduct);
+  const seller=d.sellers.find(s=>s.id===p?.sellerId);
+  const waveNum=seller?.waveNumber||d.settings.waveNumber;
+  document.querySelectorAll(".pay-opt").forEach(el=>el.className="pay-opt");
+  if(type==="online"){
+    const el=document.getElementById("payOnline");if(el)el.className="pay-opt selected-online";
+    document.getElementById("payInfo").innerHTML=`<div style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);border-radius:8px;padding:0.85rem"><div style="color:#3b82f6;font-weight:bold;font-size:0.82rem;margin-bottom:0.5rem">📱 Send Wave Payment Now</div><div style="color:#cbd5e1;font-size:0.8rem;line-height:1.8">Amount: <strong style="color:#f59e0b">${fmtPrice(p?.price||0)}</strong><br>Wave Number: <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(59,130,246,0.4);border-radius:6px;padding:0.5rem 0.85rem;margin:0.3rem 0;font-size:1rem;font-weight:bold;color:#f1f5f9;letter-spacing:0.05em">📱 ${esc(waveNum)}</div>Seller: <strong style="color:#f1f5f9">${esc(seller?.name||"")}</strong><br>After sending, confirm your order below.</div></div>`;
+  } else {
+    const el=document.getElementById("payCash");if(el)el.className="pay-opt selected-cash";
+    document.getElementById("payInfo").innerHTML=`<div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0.65rem 0.85rem;font-size:0.8rem;color:#cbd5e1">💵 You will pay cash when your order arrives at your address.</div>`;
+  }
+}
+
+function confirmOrder(pid){
+  const name=document.getElementById("oName")?.value.trim();
+  const phone=document.getElementById("oPhone")?.value.trim();
+  const addr=document.getElementById("oAddr")?.value.trim();
+  const note=document.getElementById("oNote")?.value.trim()||"";
+  if(!name||!phone||!addr){toast("Please fill all required fields.","#ef4444");return;}
+  if(!selectedPayType){toast("Please select a payment method.","#ef4444");return;}
+  const d=getData();
+  const p=d.products.find(x=>x.id===pid);if(!p)return;
+  d.orders.unshift({id:Date.now(),buyerName:name,buyerPhone:phone,buyerAddress:addr,buyerNote:note,productId:p.id,productName:p.name,price:p.price,sellerId:p.sellerId,sellerName:p.sellerName,status:"pending",paymentType:selectedPayType,date:today(),deliveredDate:null});
+  saveData(d);
+  selectedPayType="";STATE.modal=null;STATE.selectedProduct=null;STATE.showOrderForm=false;
+  toast(selectedPayType==="cash"?"Order placed! Pay cash on delivery.":"Order placed! Complete your Wave payment.");
+  render();
+}
+
+// ── MODALS ────────────────────────────────────────────────────────────────────
+function openModal(type){STATE.modal=type;render();}
+function closeModal(){
+  STATE.modal=null;STATE.selectedProduct=null;STATE.selectedRestaurant=null;STATE.showOrderForm=false;selectedPayType="";
+  const el=document.getElementById("modalEl");
+  if(el)el.style.display="none";
+}
+
+function showModal(type,d){
+  let content="";
+  if(type==="product") content=renderProductModal(d);
+  else if(type==="restaurant") content=renderRestaurantModal(d);
+
+  else if(type==="complaints") content=renderComplaintsModal(d);
+  else if(type==="cancel") content=renderCancelModal(d);
+  else if(type==="return") content=renderReturnModal(d);
+  else return;
+
+  let el=document.getElementById("modalEl");
+  if(!el){
+    el=document.createElement("div");el.id="modalEl";el.className="modal-bg";
+    el.addEventListener("click",function(e){if(e.target===el)closeModal();});
+    document.body.appendChild(el);
+  }
+  el.style.display="flex";
+  el.innerHTML=`<div class="modal-box">${content}</div>`;
+}
+
+function closeModalEl(){
+  const el=document.getElementById("modalEl");
+  if(el)el.style.display="none";
+}
+
+
+function renderComplaintsModal(d){
+  const list=(d.complaints||[]).map(c=>`
+    <div style="background:#111827;border:1px solid ${c.status==="open"?"rgba(239,68,68,0.4)":"rgba(16,185,129,0.3)"};border-radius:8px;padding:0.9rem;margin-bottom:0.75rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;flex-wrap:wrap;gap:0.3rem">
+        <strong style="color:#f1f5f9">${esc(c.subject)}</strong>${badge(c.status,SC[c.status]||"#94a3b8")}
+      </div>
+      <div style="color:#94a3b8;font-size:0.75rem;margin-bottom:0.3rem">By ${esc(c.buyerName)} · ${c.date}</div>
+      ${c.sellerName?`<div style="color:#94a3b8;font-size:0.72rem;margin-bottom:0.3rem">About: <strong style="color:#f59e0b">${esc(c.sellerName)}</strong></div>`:""}
+      <div style="color:#cbd5e1;font-size:0.82rem;line-height:1.6">${esc(c.message)}</div>
+      ${c.adminReply?`<div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0.5rem 0.75rem;font-size:0.78rem;color:#cbd5e1;margin-top:0.5rem"><strong style="color:#10b981">Admin Reply:</strong> ${esc(c.adminReply)}</div>`:""}
+    </div>`).join("")||`<div style="color:#94a3b8;text-align:center;padding:1.5rem">No complaints yet.</div>`;
+
+  return `<h3 style="color:#ef4444;font-size:1.1rem;margin-bottom:0.5rem;font-weight:bold">📢 Complaints Board</h3>
+    <p style="color:#94a3b8;font-size:0.8rem;margin-bottom:1rem">Lodge a complaint. Admin will review and respond.</p>
+    ${btn("+ Lodge a Complaint","btn-red btn-full","showComplaintForm()",'margin-bottom:1rem')}
+    <div id="complaintFormArea"></div>
+    <div style="max-height:320px;overflow-y:auto">${list}</div>
+    <div style="text-align:right;margin-top:0.75rem">${btn("Close","btn-outline","closeModal()",'font-size:0.7rem')}</div>`;
+}
+
+function showComplaintForm(){
+  document.getElementById("complaintFormArea").innerHTML=`
+    <div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:1rem;margin-bottom:1rem">
+      <div class="fg"><label class="lb">Your Name *</label><input class="fi" id="cName" placeholder="Your full name"></div>
+      <div class="fg"><label class="lb">Your Phone *</label><input class="fi" id="cPhone" placeholder="+220 7XX XXXX"></div>
+      <div class="fg"><label class="lb">Seller / Shop Name</label><input class="fi" id="cSeller" placeholder="Which seller is this about?"></div>
+      <div class="fg"><label class="lb">Subject *</label><input class="fi" id="cSubject" placeholder="e.g. Late delivery, Wrong item..."></div>
+      <div class="fg"><label class="lb">Complaint *</label><textarea class="ft" id="cMsg" placeholder="Describe in detail..." rows="4"></textarea></div>
+      <div style="display:flex;gap:0.5rem">
+        ${btn("Submit","btn-red","submitComplaint()",'flex:1')}
+        ${btn("Cancel","btn-outline","document.getElementById('complaintFormArea').innerHTML=''")}
+      </div>
+    </div>`;
+}
+
+function submitComplaint(){
+  const name=document.getElementById("cName")?.value.trim();
+  const phone=document.getElementById("cPhone")?.value.trim();
+  const subject=document.getElementById("cSubject")?.value.trim();
+  const msg=document.getElementById("cMsg")?.value.trim();
+  if(!name||!phone||!subject||!msg){toast("Please fill all required fields.","#ef4444");return;}
+  const d=getData();
+  d.complaints.unshift({id:Date.now(),buyerName:name,buyerPhone:phone,sellerName:document.getElementById("cSeller")?.value.trim()||"",subject,message:msg,status:"open",date:today(),adminReply:""});
+  saveData(d);toast("Complaint submitted!");closeModal();render();
+}
+
+function renderCancelModal(d){
+  return `<h3 style="color:#ef4444;font-size:1.1rem;margin-bottom:0.5rem;font-weight:bold">❌ Cancel My Order</h3>
+    <p style="color:#94a3b8;font-size:0.8rem;margin-bottom:1rem">Only pending or processing orders can be cancelled.</p>
+    <div style="display:flex;gap:0.5rem;margin-bottom:1rem">
+      <input class="fi" id="cancelPhone" placeholder="+220 7XX XXXX" style="flex:1">
+      ${btn("Search","btn-red","searchCancelOrders()",'padding:0.55rem 1rem;font-size:0.72rem;flex-shrink:0')}
+    </div>
+    <div id="cancelResults"></div>
+    <div style="text-align:right;margin-top:0.5rem">${btn("Close","btn-outline","closeModal()",'font-size:0.7rem')}</div>`;
+}
+
+function searchCancelOrders(){
+  const phone=document.getElementById("cancelPhone")?.value.trim();if(!phone)return;
+  const d=getData();
+  const orders=d.orders.filter(o=>o.buyerPhone===phone);
+  const res=document.getElementById("cancelResults");if(!res)return;
+  if(!orders.length){res.innerHTML=`<div style="color:#94a3b8;text-align:center;padding:1.5rem">No orders found.</div>`;return;}
+  res.innerHTML=orders.map(o=>{
+    const canCancel=["pending","processing"].includes(o.status);
+    return `<div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:0.9rem;margin-bottom:0.75rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;flex-wrap:wrap;gap:0.3rem">
+        <strong style="color:#f1f5f9">${esc(o.productName)}</strong>${badge(o.status,SC[o.status]||"#94a3b8")}
+      </div>
+      <div style="color:#94a3b8;font-size:0.78rem;margin-bottom:0.5rem">${fmtPrice(o.price)} · ${esc(o.sellerName)} · ${o.date}</div>
+      ${canCancel?btn("❌ Cancel This Order","btn-red btn-full","doCancelOrder("+o.id+")",'font-size:0.72rem'):`<div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:6px;padding:0.5rem 0.75rem;font-size:0.75rem;color:#cbd5e1">${o.status==="cancelled"?"✓ Already cancelled":o.status==="delivered"?"✓ Delivered — cannot cancel":"🚚 Already moving — cannot cancel"}</div>`}
+    </div>`;
+  }).join("");
+}
+
+function doCancelOrder(id){
+  const d=getData();d.orders=d.orders.map(o=>o.id===id?{...o,status:"cancelled"}:o);saveData(d);
+  toast("Order cancelled!");searchCancelOrders();
+}
+
+function renderReturnModal(d){
+  return `<h3 style="color:#8b5cf6;font-size:1.1rem;margin-bottom:0.5rem;font-weight:bold">🔄 Request a Return</h3>
+    <p style="color:#94a3b8;font-size:0.8rem;margin-bottom:1rem">Returns allowed within <strong style="color:#f59e0b">2 days</strong> of delivery. Enter your phone to find your orders.</p>
+    <div style="display:flex;gap:0.5rem;margin-bottom:1rem">
+      <input class="fi" id="returnPhone" placeholder="+220 7XX XXXX" style="flex:1">
+      ${btn("Search","btn-purple","searchReturnOrders()",'padding:0.55rem 1rem;font-size:0.72rem;flex-shrink:0')}
+    </div>
+    <div id="returnResults"></div>
+    <div style="text-align:right;margin-top:0.5rem">${btn("Close","btn-outline","closeModal()",'font-size:0.7rem')}</div>`;
+}
+
+function searchReturnOrders(){
+  const phone=document.getElementById("returnPhone")?.value.trim();if(!phone)return;
+  const d=getData();
+  const orders=d.orders.filter(o=>o.buyerPhone===phone&&o.status==="delivered");
+  const res=document.getElementById("returnResults");if(!res)return;
+  if(!orders.length){res.innerHTML=`<div style="color:#94a3b8;text-align:center;padding:1.5rem">No delivered orders found.</div>`;return;}
+  res.innerHTML=orders.map(o=>{
+    const days=daysDiff(o.deliveredDate||o.date);
+    const canReturn=days<=2;
+    const alreadyReq=(d.returns||[]).find(r=>r.orderId===o.id&&r.status!=="rejected");
+    return `<div style="background:#111827;border:1px solid ${canReturn?"rgba(139,92,246,0.4)":"rgba(255,255,255,0.07)"};border-radius:8px;padding:0.9rem;margin-bottom:0.75rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;flex-wrap:wrap;gap:0.3rem">
+        <strong style="color:#f1f5f9">${esc(o.productName)}</strong><span style="color:#f59e0b;font-weight:bold">${fmtPrice(o.price)}</span>
+      </div>
+      <div style="color:#94a3b8;font-size:0.78rem;margin-bottom:0.5rem">Delivered: ${o.deliveredDate||o.date}<br><span style="color:${canReturn?"#10b981":"#ef4444"};font-weight:bold">${canReturn?`✅ ${2-days} day(s) left to return`:`❌ Return window expired (${days} days ago)`}</span></div>
+      ${alreadyReq?`<div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.3);border-radius:6px;padding:0.5rem 0.75rem;font-size:0.75rem;color:#cbd5e1">Return already requested — <strong style="color:#f59e0b">${alreadyReq.status}</strong></div>`:canReturn?`<div><div class="fg"><label class="lb">Reason for Return *</label><textarea class="ft" id="reason_${o.id}" placeholder="e.g. Item is damaged, not as described..." rows="3"></textarea></div>${btn("🔄 Submit Return Request","btn-purple btn-full","doReturnRequest("+o.id+",'"+esc(o.productName)+"','"+esc(o.buyerName)+"','"+esc(o.sellerName)+"')",'font-size:0.78rem')}</div>`:`<div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:0.5rem 0.75rem;font-size:0.75rem;color:#cbd5e1">⏰ Return window has passed.</div>`}
+    </div>`;
+  }).join("");
+}
+
+function doReturnRequest(orderId,productName,buyerName,sellerName){
+  const reason=document.getElementById("reason_"+orderId)?.value.trim();
+  if(!reason){toast("Please enter a reason.","#ef4444");return;}
+  const d=getData();
+  const o=d.orders.find(x=>x.id===orderId);
+  d.returns=d.returns||[];
+  d.returns.unshift({id:Date.now(),buyerName,buyerPhone:document.getElementById("returnPhone")?.value.trim()||"",orderId,productName,price:o?.price||"0",sellerName,reason,status:"pending",date:today(),adminReply:"",deliveredDate:o?.deliveredDate||o?.date||today()});
+  saveData(d);toast("Return request submitted! Admin will review.");searchReturnOrders();
+}
+
+// ── RESTAURANT HELPERS ───────────────────────────────────────────────────────
+function isRestOpen(r){
+  try{
+    const now=new Date();
+    const cur=now.getHours()*60+now.getMinutes();
+    const [oh,om]=r.openTime.split(":").map(Number);
+    const [ch,cm]=r.closeTime.split(":").map(Number);
+    return cur>=oh*60+om&&cur<=ch*60+cm;
+  }catch{return true;}
+}
+
+function openRestaurant(id){STATE.selectedRestaurant=id;STATE.modal="restaurant";render();}
+
+function renderRestaurantModal(d){
+  const r=(d.restaurants||[]).find(x=>x.id===STATE.selectedRestaurant);if(!r)return"";
+  const isOpen=isRestOpen(r);
+  const avatar=r.avatar?`<img src="${esc(r.avatar)}" onerror="this.src=''" style="width:100%;height:200px;object-fit:cover;border-radius:8px;margin-bottom:1rem">`:`<div style="width:100%;height:140px;background:linear-gradient(135deg,#1a2f1a,#0d1f35);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:1rem">🍽</div>`;
+  const menuItems=(r.menu||[]).map(item=>{
+    const mimg=item.img?`<img src="${esc(item.img)}" onerror="this.src=''" style="width:70px;height:60px;object-fit:cover;border-radius:6px;flex-shrink:0">`:`<div style="width:70px;height:60px;background:#1e293b;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">🍛</div>`;
+    return `<div style="display:flex;gap:0.85rem;padding:0.85rem;background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:8px;margin-bottom:0.6rem;align-items:center">${mimg}<div style="flex:1"><div style="color:#f1f5f9;font-weight:bold;font-size:0.9rem">${esc(item.name)}</div><div style="color:#94a3b8;font-size:0.78rem;margin-bottom:0.25rem">${esc(item.desc||"")}</div><div style="color:#f59e0b;font-weight:900;font-size:1rem">${fmtPrice(item.price)}</div></div></div>`;
+  }).join("")||`<div style="color:#94a3b8;text-align:center;padding:1.5rem">No menu items yet.</div>`;
+
+  const delivText=r.deliveryOption==="delivery"?"🚚 Delivery only":r.deliveryOption==="pickup"?"🏃 Pickup only":"🚚 Delivery & 🏃 Pickup available";
+  const mapBtn=r.locationLink?`<a href="${esc(r.locationLink)}" target="_blank" style="display:inline-block;background:#3b82f622;border:1px solid #3b82f655;color:#3b82f6;padding:0.35rem 0.75rem;border-radius:6px;font-size:0.75rem;font-weight:bold;text-decoration:none;margin-top:0.3rem">🗺 View on Map</a>`:"";
+  const waBtn=`<a href="${waLink(r.phone,"Hello! I saw your restaurant on GBC. I would like to place an order.")}" target="_blank" style="display:inline-block;background:#25D36622;border:1px solid #25D36655;color:#25D366;padding:0.35rem 0.75rem;border-radius:6px;font-size:0.75rem;font-weight:bold;text-decoration:none;margin-top:0.3rem;margin-left:0.4rem">📱 WhatsApp Order</a>`;
+  const callBtn=`<a href="tel:${esc(r.phone)}" style="display:inline-block;background:#10b98122;border:1px solid #10b98155;color:#10b981;padding:0.35rem 0.75rem;border-radius:6px;font-size:0.75rem;font-weight:bold;text-decoration:none;margin-top:0.3rem;margin-left:0.4rem">📞 Call</a>`;
+
+  return `${avatar}
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.3rem">
+      <h2 style="color:#f1f5f9;font-size:1.3rem;font-weight:bold">${esc(r.name)}</h2>
+      <span style="font-size:0.72rem;background:${isOpen?"#10b98122":"#ef444422"};color:${isOpen?"#10b981":"#ef4444"};padding:0.25rem 0.65rem;border-radius:99px;font-weight:bold">${isOpen?"🟢 Open Now":"🔴 Closed"}</span>
+    </div>
+    <div style="color:#f59e0b;font-size:0.85rem;margin-bottom:0.5rem">🍴 ${esc(r.cuisine)}</div>
+    ${r.description?`<p style="color:#cbd5e1;font-size:0.85rem;line-height:1.7;margin-bottom:0.75rem">${esc(r.description)}</p>`:""}
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:0.85rem;margin-bottom:1rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;font-size:0.8rem">
+        <div><span style="color:#94a3b8">📍 Location</span><br><span style="color:#f1f5f9">${esc(r.location)}</span></div>
+        <div><span style="color:#94a3b8">⏰ Hours</span><br><span style="color:#f1f5f9">${r.openTime} – ${r.closeTime}</span></div>
+        <div><span style="color:#94a3b8">📞 Phone</span><br><span style="color:#f1f5f9">${esc(r.phone)}</span></div>
+        <div><span style="color:#94a3b8">🚚 Options</span><br><span style="color:#f1f5f9">${delivText}</span></div>
+      </div>
+      <div style="margin-top:0.5rem">${mapBtn}${waBtn}${callBtn}</div>
+    </div>
+    <h3 style="color:#f59e0b;font-size:1rem;font-weight:bold;margin-bottom:0.75rem">🍽 Menu</h3>
+    ${menuItems}
+    <div style="text-align:right;margin-top:1rem">${btn("Close","btn-outline","closeModal()",'font-size:0.7rem')}</div>`;
+}
+
+// ── RESTAURANT REGISTER ───────────────────────────────────────────────────────
+function renderRestaurantRegister(d){
+  if(STATE.restStep===1) return `
+    <div style="max-width:560px;margin:0 auto;padding:2rem 1.25rem">
+      <button onclick="goHome()" style="color:#e85d04;background:none;border:none;cursor:pointer;font-size:0.82rem;margin-bottom:1.25rem">← Back</button>
+      <h2 style="color:#e85d04;font-size:1.5rem;font-weight:bold;margin-bottom:0.3rem">🍽 Register Your Restaurant</h2>
+      <p style="color:#94a3b8;margin-bottom:1.5rem;font-size:0.88rem;line-height:1.7">List your restaurant on GBC and reach thousands of customers across The Gambia.</p>
+      <div style="background:rgba(232,93,4,0.08);border:1px solid rgba(232,93,4,0.3);border-radius:8px;padding:1.1rem;margin-bottom:1.5rem">
+        <div style="color:#e85d04;font-weight:bold;margin-bottom:0.6rem">💳 Registration Fee: D ${d.settings.restaurantFee||"150"} GMD</div>
+        <div style="color:#cbd5e1;font-size:0.83rem;line-height:1.85">
+          <strong style="color:#f1f5f9">Wave:</strong> ${esc(d.settings.waveNumber)}<br>
+          <strong style="color:#f1f5f9">Bank:</strong> ${esc(d.settings.bankDetails)}<br>
+          <strong style="color:#f1f5f9">Cash:</strong> Pay in person and get a code from admin.
+        </div>
+      </div>
+      <button class="btn btn-full" onclick="STATE.restStep=2;render()" style="background:#e85d04;color:#fff;border-color:#e85d04">I Have Paid — Register My Restaurant →</button>
+    </div>`;
+
+  if(STATE.restStep===2) return `
+    <div style="max-width:560px;margin:0 auto;padding:2rem 1.25rem">
+      <button onclick="STATE.restStep=1;render()" style="color:#e85d04;background:none;border:none;cursor:pointer;font-size:0.82rem;margin-bottom:1.25rem">← Back</button>
+      <h2 style="color:#e85d04;font-size:1.3rem;font-weight:bold;margin-bottom:1.25rem">Restaurant Details</h2>
+      <div class="fg"><label class="lb">Restaurant Name *</label><input class="fi" id="rrName" placeholder="e.g. Amie's Kitchen"></div>
+      <div class="fg"><label class="lb">Owner Name *</label><input class="fi" id="rrOwner" placeholder="Your full name"></div>
+      <div class="fg"><label class="lb">Phone / WhatsApp *</label><input class="fi" id="rrPhone" placeholder="+220 7XX XXXX" type="tel"></div>
+      <div class="fg"><label class="lb">Cuisine Type *</label><input class="fi" id="rrCuisine" placeholder="e.g. Gambian, African, Chinese, Fast Food..."></div>
+      <div class="fg"><label class="lb">Location / Address *</label><input class="fi" id="rrLocation" placeholder="e.g. Serrekunda, Westfield Area"></div>
+      <div class="fg"><label class="lb">Google Maps Link (optional)</label><input class="fi" id="rrMapLink" placeholder="https://maps.google.com/..."></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem">
+        <div><label class="lb">Opening Time *</label><input class="fi" id="rrOpen" type="time" value="08:00"></div>
+        <div><label class="lb">Closing Time *</label><input class="fi" id="rrClose" type="time" value="22:00"></div>
+      </div>
+      <div class="fg"><label class="lb">Delivery Option</label>
+        <select class="fs" id="rrDelivery">
+          <option value="both">Delivery & Pickup</option>
+          <option value="delivery">Delivery Only</option>
+          <option value="pickup">Pickup Only</option>
+        </select>
+      </div>
+      <div class="fg"><label class="lb">About Your Restaurant (optional)</label><textarea class="ft" id="rrDesc" placeholder="Describe your restaurant, specialties..." rows="3"></textarea></div>
+      <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:0.85rem;margin-bottom:1rem">
+        <div style="color:#10b981;font-weight:bold;font-size:0.82rem;margin-bottom:0.25rem">🔑 Your Login Code</div>
+        <div style="color:#cbd5e1;font-size:0.78rem;line-height:1.7">A unique secret code will be auto-generated and sent to you on <strong>WhatsApp</strong> after admin approval.</div>
+      </div>
+      <button class="btn btn-full" onclick="submitRestaurantApp()" style="background:#e85d04;color:#fff;border-color:#e85d04">Submit Application</button>
+    </div>`;
+
+  return `
+    <div style="max-width:480px;margin:0 auto;padding:3rem 1.25rem;text-align:center">
+      <div style="font-size:3rem;margin-bottom:1rem">✅</div>
+      <h2 style="color:#10b981;font-size:1.3rem;margin-bottom:0.75rem">Application Submitted!</h2>
+      <div style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.22);border-radius:8px;padding:1.1rem;margin-bottom:1.25rem;text-align:left">
+        <div style="color:#f59e0b;font-weight:bold;margin-bottom:0.5rem;font-size:0.88rem">📱 What happens next?</div>
+        <div style="color:#cbd5e1;font-size:0.82rem;line-height:1.85">1. Admin verifies your payment<br>2. Your secret login code is sent to you on <strong style="color:#f1f5f9">WhatsApp</strong><br>3. Log in to add your menu, photo, and details<br>4. Customers start finding your restaurant!</div>
+      </div>
+      <button class="btn btn-gold" onclick="goHome();STATE.restStep=1;">Back to Shop</button>
+    </div>`;
+}
+
+function submitRestaurantApp(){
+  const name=document.getElementById("rrName")?.value.trim();
+  const owner=document.getElementById("rrOwner")?.value.trim();
+  const phone=document.getElementById("rrPhone")?.value.trim();
+  const cuisine=document.getElementById("rrCuisine")?.value.trim();
+  const location=document.getElementById("rrLocation")?.value.trim();
+  if(!name||!owner||!phone||!cuisine||!location){toast("Please fill all required fields.","#ef4444");return;}
+  const autoCode=genCode(owner);
+  const d=getData();
+  d.restaurantApplications=d.restaurantApplications||[];
+  d.restaurantApplications.push({id:Date.now(),name,ownerName:owner,phone,cuisine,location,locationLink:document.getElementById("rrMapLink")?.value.trim()||"",openTime:document.getElementById("rrOpen")?.value||"08:00",closeTime:document.getElementById("rrClose")?.value||"22:00",deliveryOption:document.getElementById("rrDelivery")?.value||"both",description:document.getElementById("rrDesc")?.value.trim()||"",paymentRef:autoCode,status:"pending",menu:[]});
+  saveData(d);STATE.restStep=3;render();
+}
+
+// ── RESTAURANT LOGIN ──────────────────────────────────────────────────────────
+function renderRestaurantLogin(){
+  return `<div style="max-width:400px;margin:0 auto;padding:2.5rem 1.25rem">
+    <button onclick="goHome()" style="color:#e85d04;background:none;border:none;cursor:pointer;font-size:0.82rem;margin-bottom:1.25rem">← Back</button>
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem">🍽</div>
+      <h2 style="color:#e85d04;font-size:1.35rem;font-weight:bold;margin-bottom:0.25rem">Restaurant Login</h2>
+      <p style="color:#94a3b8;font-size:0.8rem">Enter your phone number and secret code</p>
+    </div>
+    <div class="fg"><label class="lb">Phone Number</label><input class="fi" id="rlPhone" placeholder="+220 7XX XXXX" type="tel"></div>
+    <div class="fg"><label class="lb">Secret Code</label><input class="fi" id="rlCode" placeholder="e.g. GBC-AMI4827"></div>
+    <div id="rlErr" style="color:#ef4444;font-size:0.78rem;margin-bottom:0.75rem;display:none"></div>
+    <button class="btn btn-full" onclick="doRestaurantLogin()" style="background:#e85d04;color:#fff;border-color:#e85d04">Login to My Restaurant</button>
+    <div style="margin-top:1rem;text-align:center"><button onclick="goView('restaurant-register')" style="color:#e85d04;background:none;border:none;cursor:pointer;font-size:0.78rem">Register a new restaurant</button></div>
+  </div>`;
+}
+
+function doRestaurantLogin(){
+  const phone=document.getElementById("rlPhone")?.value.trim();
+  const code=document.getElementById("rlCode")?.value.trim();
+  const d=getData();
+  const found=(d.restaurants||[]).find(r=>r.phone===phone&&r.paymentRef===code&&r.status==="approved");
+  if(found){STATE.restaurantLoggedIn=found;STATE.view="restaurant-portal";STATE.restaurantSection="menu";render();}
+  else{const err=document.getElementById("rlErr");if(err){err.textContent="No approved restaurant found. Check your phone number and secret code.";err.style.display="block";}}
+}
+
+// ── RESTAURANT PORTAL ─────────────────────────────────────────────────────────
+function renderRestaurantPortal(d){
+  const r=STATE.restaurantLoggedIn;
+  const tabs=[["menu","🍽 My Menu"],["info","📋 Info"],["profile","👤 Profile"]];
+  const tabHtml=tabs.map(([id,lbl])=>`<button class="tab ${STATE.restaurantSection===id?"active":""}" onclick="STATE.restaurantSection='${id}';render()">${lbl}</button>`).join("")+`<button class="tab" onclick="logoutRestaurant()" style="color:#ef4444">Logout</button>`;
+
+  let content="";
+  if(STATE.restaurantSection==="menu") content=renderRestMenu(d,r);
+  else if(STATE.restaurantSection==="info") content=renderRestInfo(d,r);
+  else if(STATE.restaurantSection==="profile") content=renderRestProfile(d,r);
+
+  return `<div class="tabs">${tabHtml}</div><div style="padding:1.25rem 1rem">${content}</div>${STATE.menuForm?renderMenuFormModal():""}`;
+}
+
+function logoutRestaurant(){STATE.restaurantLoggedIn=null;STATE.view="shop";render();}
+
+function renderRestMenu(d,r){
+  const liveRest=(d.restaurants||[]).find(x=>x.id===r.id);
+  const menu=liveRest?.menu||[];
+  const items=menu.length===0?`<div style="color:#94a3b8;text-align:center;padding:2rem">No menu items yet. Add your first dish!</div>`:
+    menu.map(item=>{
+      const mimg=item.img?`<img src="${esc(item.img)}" onerror="this.src=''" style="width:65px;height:55px;object-fit:cover;border-radius:6px;flex-shrink:0">`:`<div style="width:65px;height:55px;background:#1e293b;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0">🍛</div>`;
+      return `<div style="display:flex;gap:0.75rem;padding:0.85rem;background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:8px;margin-bottom:0.6rem;align-items:center">${mimg}<div style="flex:1"><div style="color:#f1f5f9;font-weight:bold;font-size:0.88rem">${esc(item.name)}</div><div style="color:#94a3b8;font-size:0.75rem">${esc(item.desc||"")}</div><div style="color:#f59e0b;font-weight:bold">${fmtPrice(item.price)}</div></div><div style="display:flex;flex-direction:column;gap:0.3rem">${btn("✎","btn-outline","editMenuItem("+item.id+")",'padding:0.25rem 0.5rem;font-size:0.65rem')} ${btn("✕","btn-red","delMenuItem("+item.id+")",'padding:0.25rem 0.5rem;font-size:0.65rem')}</div></div>`;
+    }).join("");
+  return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+    <div><h2 style="color:#e85d04;font-size:1.2rem;font-weight:bold">My Menu</h2><div style="color:#94a3b8;font-size:0.68rem">${menu.length} item(s)</div></div>
+    <button class="btn" onclick="openMenuForm()" style="background:#e85d04;color:#fff;border-color:#e85d04;padding:0.4rem 0.9rem;font-size:0.7rem">+ Add Dish</button>
+  </div>${items}`;
+}
+
+function renderRestInfo(d,r){
+  const liveRest=(d.restaurants||[]).find(x=>x.id===r.id)||r;
+  return `<h2 style="color:#e85d04;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">Restaurant Info</h2>
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:1.25rem">
+      ${[["Restaurant Name",liveRest.name],["Owner",liveRest.ownerName],["Phone",liveRest.phone],["Cuisine",liveRest.cuisine],["Location",liveRest.location],["Opening Time",liveRest.openTime],["Closing Time",liveRest.closeTime],["Delivery",liveRest.deliveryOption==="both"?"Delivery & Pickup":liveRest.deliveryOption]].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-top:1px solid rgba(255,255,255,0.06);font-size:0.82rem"><span style="color:#94a3b8">${l}</span><span style="color:#f1f5f9;font-weight:bold">${esc(String(v||""))}</span></div>`).join("")}
+      ${liveRest.locationLink?`<div style="margin-top:0.75rem"><a href="${esc(liveRest.locationLink)}" target="_blank" style="display:inline-block;background:#3b82f622;border:1px solid #3b82f655;color:#3b82f6;padding:0.35rem 0.75rem;border-radius:6px;font-size:0.75rem;font-weight:bold;text-decoration:none">🗺 View on Map</a></div>`:""}
+      ${liveRest.description?`<div style="margin-top:0.75rem;color:#cbd5e1;font-size:0.82rem;line-height:1.7">${esc(liveRest.description)}</div>`:""}
+    </div>`;
+}
+
+function renderRestProfile(d,r){
+  return `<h2 style="color:#e85d04;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">Profile Photo</h2>
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:1.25rem">
+      <div style="text-align:center;margin-bottom:1rem">
+        <div style="width:100px;height:100px;border-radius:50%;overflow:hidden;border:3px solid rgba(232,93,4,0.5);margin:0 auto 0.75rem;background:#1e293b;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="document.getElementById('restImgInput').click()">
+          ${r.avatar?`<img src="${esc(r.avatar)}" style="width:100%;height:100%;object-fit:cover" onerror="this.src=''">`:`<span style="font-size:2.5rem">🍽</span>`}
+        </div>
+        <button onclick="document.getElementById('restImgInput').click()" style="color:#e85d04;background:none;border:none;cursor:pointer;font-size:0.82rem">📷 Change Restaurant Photo</button>
+        <input type="file" id="restImgInput" accept="image/*" capture="environment" onchange="uploadRestAvatar(this)" style="display:none">
+      </div>
+      <div style="color:#94a3b8;font-size:0.78rem;text-align:center;line-height:1.6">This photo appears on your restaurant card in the app. Use a clear photo of your restaurant or your best dish!</div>
+    </div>`;
+}
+
+function uploadRestAvatar(input){
+  const file=input.files[0];if(!file)return;
+  if(file.size>5*1024*1024){toast("Image too large. Max 5MB.","#ef4444");return;}
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=ev.target.result;
+    const d=getData();
+    d.restaurants=(d.restaurants||[]).map(r=>r.id===STATE.restaurantLoggedIn.id?{...r,avatar:img}:r);
+    saveData(d);STATE.restaurantLoggedIn={...STATE.restaurantLoggedIn,avatar:img};
+    toast("Photo updated!");render();
+  };
+  reader.readAsDataURL(file);
+}
+
+function openMenuForm(){STATE.menuForm={name:"",price:"",desc:"",img:""};render();}
+function editMenuItem(id){
+  const d=getData();const r=(d.restaurants||[]).find(x=>x.id===STATE.restaurantLoggedIn.id);
+  const item=r?.menu?.find(m=>m.id===id);if(item)STATE.menuForm={...item};render();
+}
+function delMenuItem(id){
+  if(!confirm("Remove this menu item?"))return;
+  const d=getData();
+  d.restaurants=(d.restaurants||[]).map(r=>r.id===STATE.restaurantLoggedIn.id?{...r,menu:(r.menu||[]).filter(m=>m.id!==id)}:r);
+  saveData(d);toast("Removed.");render();
+}
+
+function renderMenuFormModal(){
+  const f=STATE.menuForm;
+  const imgPrev=f.img?`<div style="position:relative;margin-bottom:0.5rem"><img src="${esc(f.img)}" onerror="this.src=''" style="width:100%;height:130px;object-fit:cover;border-radius:8px;display:block"><button onclick="STATE.menuForm={...STATE.menuForm,img:''};render()" style="position:absolute;top:4px;right:4px;background:#ef4444;color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-weight:bold">✕</button></div>`:
+    `<div class="upload-box" onclick="document.getElementById('menuImgInput').click()" style="margin-bottom:0.5rem"><div style="font-size:1.8rem;margin-bottom:0.25rem">🍛</div><div style="color:#e85d04;font-weight:bold;font-size:0.85rem">Tap to add dish photo</div></div>`;
+  return `<div style="position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem" onclick="event.target===this&&closeMenuForm()">
+    <div style="background:#111827;border:1px solid rgba(232,93,4,0.3);border-radius:12px;padding:1.5rem;max-width:480px;width:100%;max-height:88vh;overflow-y:auto" onclick="event.stopPropagation()">
+      <h3 style="color:#e85d04;font-size:1.1rem;margin-bottom:1rem;font-weight:bold">${f.id?"Edit Dish":"Add New Dish"}</h3>
+      ${imgPrev}
+      <input type="file" id="menuImgInput" accept="image/*" capture="environment" onchange="uploadMenuImg(this)" style="display:none">
+      <div class="fg"><label class="lb">Dish Name *</label><input class="fi" id="mfName" value="${esc(f.name)}" placeholder="e.g. Benachin"></div>
+      <div class="fg"><label class="lb">Price (GMD) *</label><input class="fi" id="mfPrice" value="${esc(f.price)}" placeholder="150" type="number"></div>
+      <div class="fg"><label class="lb">Description</label><textarea class="ft" id="mfDesc" rows="2" placeholder="Describe this dish...">${esc(f.desc||"")}</textarea></div>
+      <div style="display:flex;gap:0.75rem">
+        ${btn("Save Dish","btn-full","saveMenuItem()",'background:#e85d04;color:#fff;border-color:#e85d04;flex:1')}
+        ${btn("Cancel","btn-outline","closeMenuForm()")}
+      </div>
+    </div>
+  </div>`;
+}
+
+function uploadMenuImg(input){
+  const file=input.files[0];if(!file)return;
+  if(file.size>5*1024*1024){toast("Image too large.","#ef4444");return;}
+  const reader=new FileReader();
+  reader.onload=ev=>{STATE.menuForm={...STATE.menuForm,img:ev.target.result};render();};
+  reader.readAsDataURL(file);
+}
+function closeMenuForm(){STATE.menuForm=null;render();}
+function saveMenuItem(){
+  const name=document.getElementById("mfName")?.value.trim();
+  const price=document.getElementById("mfPrice")?.value.trim();
+  if(!name||!price){toast("Please enter dish name and price.","#ef4444");return;}
+  const desc=document.getElementById("mfDesc")?.value.trim()||"";
+  const f=STATE.menuForm;
+  const d=getData();
+  d.restaurants=(d.restaurants||[]).map(r=>{
+    if(r.id!==STATE.restaurantLoggedIn.id)return r;
+    const menu=r.menu||[];
+    if(f.id){return{...r,menu:menu.map(m=>m.id===f.id?{...m,name,price,desc,img:f.img||m.img}:m)};}
+    return{...r,menu:[...menu,{id:Date.now(),name,price,desc,img:f.img||""}]};
+  });
+  saveData(d);STATE.menuForm=null;toast(f.id?"Dish updated!":"Dish added!");render();
+}
+
+// ── RESTAURANT MODAL HANDLER ──────────────────────────────────────────────────
+
+function renderSellerRegister(d){
+  if(STATE.appStep===1) return `
+    <div style="max-width:560px;margin:0 auto;padding:2rem 1.25rem">
+      <button onclick="goHome()" style="color:#f59e0b;background:none;border:none;cursor:pointer;font-size:0.82rem;margin-bottom:1.25rem">← Back to Shop</button>
+      <h2 style="color:#f59e0b;font-size:1.5rem;font-weight:bold;margin-bottom:0.3rem">Sell on GBC</h2>
+      <p style="color:#94a3b8;margin-bottom:1.5rem;font-size:0.88rem;line-height:1.7">Register your shop and reach buyers across The Gambia. Pay the listing fee via <strong style="color:#f1f5f9">Wave</strong> or <strong style="color:#f1f5f9">Bank Transfer</strong> to get started.</p>
+
+      <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:10px;padding:1.25rem;margin-bottom:1.25rem">
+        <div style="color:#f59e0b;font-weight:bold;font-size:1rem;margin-bottom:1rem">💳 Listing Fee: D ${d.settings.listingFee} GMD</div>
+
+        <div style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem">
+          <div style="color:#3b82f6;font-weight:bold;font-size:0.85rem;margin-bottom:0.5rem">📱 Option 1 — Pay via Wave</div>
+          <div style="color:#cbd5e1;font-size:0.82rem;line-height:1.8">
+            Send <strong style="color:#f59e0b">D ${d.settings.listingFee}</strong> to Wave number:<br>
+            <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(59,130,246,0.4);border-radius:6px;padding:0.5rem 1rem;margin:0.4rem 0;font-size:1.1rem;font-weight:900;color:#f59e0b;letter-spacing:0.05em">📱 ${esc(d.settings.waveNumber)}</div>
+            After sending, enter your Wave <strong style="color:#f1f5f9">Transaction Reference</strong> below.
+          </div>
+        </div>
+
+        <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:1rem">
+          <div style="color:#10b981;font-weight:bold;font-size:0.85rem;margin-bottom:0.5rem">🏦 Option 2 — Pay via Bank Transfer</div>
+          <div style="color:#cbd5e1;font-size:0.82rem;line-height:1.8">
+            Transfer <strong style="color:#f59e0b">D ${d.settings.listingFee}</strong> to:<br>
+            <strong style="color:#f1f5f9">${esc(d.settings.bankDetails)}</strong><br>
+            After transfer, enter your bank <strong style="color:#f1f5f9">Transaction Reference</strong> below.
+          </div>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label class="lb">Your Payment Transaction Reference *</label>
+        <input class="fi" id="payRefInput" placeholder="e.g. Wave ref: TXN12345 or Bank ref: TRF9876">
+        <div style="color:#94a3b8;font-size:0.72rem;margin-top:0.3rem">This is the reference number you receive after making the payment. Admin will verify it.</div>
+      </div>
+
+      <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:0.85rem;margin-bottom:1.25rem">
+        <div style="color:#10b981;font-weight:bold;font-size:0.82rem;margin-bottom:0.25rem">🔑 Your Login Code</div>
+        <div style="color:#cbd5e1;font-size:0.78rem;line-height:1.7">Once you submit and admin verifies your payment, a unique secret login code will be <strong style="color:#f1f5f9">automatically generated</strong> and sent to you on <strong style="color:#10b981">WhatsApp</strong>.</div>
+      </div>
+
+      ${btn("Continue to Registration →","btn-gold btn-full","checkPayRefAndContinue()")}
+    </div>`;
+
+  if(STATE.appStep===2) return `
+    <div style="max-width:560px;margin:0 auto;padding:2rem 1.25rem">
+      <button onclick="STATE.appStep=1;render()" style="color:#f59e0b;background:none;border:none;cursor:pointer;font-size:0.82rem;margin-bottom:1.25rem">← Back</button>
+      <h2 style="color:#f59e0b;font-size:1.3rem;font-weight:bold;margin-bottom:0.25rem">Shop Registration</h2>
+      <p style="color:#94a3b8;margin-bottom:1.25rem;font-size:0.83rem">Fill in your details. Your shop opens after admin verifies your payment.</p>
+      <div class="fg"><label class="lb">Your Full Name *</label><input class="fi" id="rName" placeholder="e.g. Amie Jallow"></div>
+      <div class="fg"><label class="lb">Phone Number *</label><input class="fi" id="rPhone" placeholder="+220 7XX XXXX" type="tel"></div>
+      <div class="fg"><label class="lb">Email (optional)</label><input class="fi" id="rEmail" placeholder="email@example.com" type="email"></div>
+      <div class="fg"><label class="lb">Shop Name *</label><input class="fi" id="rShop" placeholder="e.g. Amie's Fashion Hub"></div>
+      <div class="fg"><label class="lb">Your Category (you can ONLY sell this one category)</label>
+        <select class="fs" id="rCat">${CATS.map(c=>`<option value="${c}">${c}</option>`).join("")}</select>
+      </div>
+      <div class="fg">
+        <label class="lb">Payment You Accept From Buyers</label>
+        <div style="display:flex;gap:0.75rem">
+          <div id="optOnline" onclick="togglePayOpt('online')" style="flex:1;padding:0.75rem;border-radius:8px;border:2px solid #3b82f6;background:rgba(59,130,246,0.12);cursor:pointer;text-align:center">
+            <div style="font-size:1.2rem">📱</div><div style="color:#3b82f6;font-size:0.75rem;font-weight:bold">Online (Wave)</div>
+          </div>
+          <div id="optCash" onclick="togglePayOpt('cash')" style="flex:1;padding:0.75rem;border-radius:8px;border:2px solid #10b981;background:rgba(16,185,129,0.12);cursor:pointer;text-align:center">
+            <div style="font-size:1.2rem">💵</div><div style="color:#10b981;font-size:0.75rem;font-weight:bold">Cash on Delivery</div>
+          </div>
+        </div>
+      </div>
+      <div id="waveInputArea" class="fg">
+        <label class="lb">Your Wave Number (buyers will pay you here) *</label>
+        <input class="fi" id="rWave" placeholder="+220 7XX XXXX" type="tel">
+      </div>
+
+      ${btn("Submit Application","btn-gold btn-full","submitSellerApp()")}
+    </div>`;
+
+  return `
+    <div style="max-width:480px;margin:0 auto;padding:3rem 1.25rem;text-align:center">
+      <div style="font-size:3rem;margin-bottom:1rem">✅</div>
+      <h2 style="color:#10b981;font-size:1.3rem;margin-bottom:0.75rem">Application Submitted!</h2>
+      <div class="ibox" style="text-align:left">
+        <div style="color:#f59e0b;font-weight:bold;margin-bottom:0.5rem;font-size:0.88rem">📱 What happens next?</div>
+        <div style="color:#cbd5e1;font-size:0.82rem;line-height:1.85">
+          1. Admin will verify your payment<br>
+          2. Once approved, your <strong style="color:#f1f5f9">secret login code</strong> will be sent to you on <strong style="color:#10b981">WhatsApp</strong><br>
+          3. Use your <strong style="color:#f1f5f9">phone number + secret code</strong> to log in to your shop<br>
+          4. Start listing your products!
+        </div>
+      </div>
+      ${btn("Back to Shop","btn-gold","goHome();STATE.appStep=1;")}
+    </div>`;
+}
+
+let regPayOnline=true,regPayCash=true;
+let savedPayRef="";
+
+function checkPayRefAndContinue(){
+  const ref=document.getElementById("payRefInput")?.value.trim()||"";
+  savedPayRef=ref;
+  STATE.appStep=2;
+  render();
+}
+
+function togglePayOpt(type){
+  if(type==="online"){regPayOnline=!regPayOnline;const el=document.getElementById("optOnline");if(el){el.style.borderColor=regPayOnline?"#3b82f6":"rgba(255,255,255,0.07)";el.style.background=regPayOnline?"rgba(59,130,246,0.12)":"transparent";el.querySelector("div:last-child").style.color=regPayOnline?"#3b82f6":"#94a3b8";}const wa=document.getElementById("waveInputArea");if(wa)wa.style.display=regPayOnline?"block":"none";}
+  else{regPayCash=!regPayCash;const el=document.getElementById("optCash");if(el){el.style.borderColor=regPayCash?"#10b981":"rgba(255,255,255,0.07)";el.style.background=regPayCash?"rgba(16,185,129,0.12)":"transparent";el.querySelector("div:last-child").style.color=regPayCash?"#10b981":"#94a3b8";}}
+}
+
+function submitSellerApp(){
+  const name=document.getElementById("rName")?.value.trim()||"";
+  const phone=document.getElementById("rPhone")?.value.trim()||"";
+  const shop=document.getElementById("rShop")?.value.trim()||"";
+  const email=document.getElementById("rEmail")?.value.trim()||"";
+  const cat=document.getElementById("rCat")?.value||CATS[0];
+  const wave=document.getElementById("rWave")?.value.trim()||"";
+
+  if(!name){toast("Please enter your full name.","#ef4444");return;}
+  if(!phone){toast("Please enter your phone number.","#ef4444");return;}
+  if(!shop){toast("Please enter your shop name.","#ef4444");return;}
+
+  const autoCode=genCode(name);
+  const d=getData();
+  d.sellerApplications=d.sellerApplications||[];
+  d.sellerApplications.push({
+    id:Date.now(),
+    name,phone,email,
+    shopName:shop,
+    category:cat,
+    paymentMethod:"Wave/Bank",
+    paymentRef:autoCode,
+    transactionRef:savedPayRef||"",
+    waveNumber:wave,
+    acceptsOnline:regPayOnline,
+    acceptsCash:regPayCash,
+    agreedTerms:true,
+    status:"pending"
+  });
+  saveData(d);
+  STATE.appStep=3;
+  savedPayRef="";
+  render();
+}
+
+// ── SELLER LOGIN ──────────────────────────────────────────────────────────────
+function renderSellerLogin(){
+  return `<div style="max-width:400px;margin:0 auto;padding:2.5rem 1.25rem">
+    <button onclick="goHome()" style="color:#f59e0b;background:none;border:none;cursor:pointer;font-size:0.82rem;margin-bottom:1.25rem">← Back</button>
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem">🏪</div>
+      <h2 style="color:#f59e0b;font-size:1.35rem;font-weight:bold;margin-bottom:0.25rem">Seller Login</h2>
+      <p style="color:#94a3b8;font-size:0.8rem">Enter your phone number and your secret code</p>
+    </div>
+    <div class="fg"><label class="lb">Phone Number</label><input class="fi" id="slPhone" placeholder="+220 7XX XXXX" type="tel" onkeydown="if(event.key==='Enter')doSellerLogin()"></div>
+    <div class="fg"><label class="lb">Secret Code</label><input class="fi" id="slCode" placeholder="e.g. GBC-AMI4827" onkeydown="if(event.key==='Enter')doSellerLogin()"></div>
+    <div id="slErr" style="color:#ef4444;font-size:0.78rem;margin-bottom:0.75rem;display:none"></div>
+    ${btn("Login to My Shop","btn-gold btn-full","doSellerLogin()")}
+    <div style="margin-top:1rem;text-align:center"><button onclick="goView('seller-register')" style="color:#f59e0b;background:none;border:none;cursor:pointer;font-size:0.78rem">Don't have a shop? Register here</button></div>
+  </div>`;
+}
+
+function doSellerLogin(){
+  const phone=document.getElementById("slPhone")?.value.trim()||"";
+  const code=document.getElementById("slCode")?.value.trim()||"";
+  if(!phone||!code){
+    const err=document.getElementById("slErr");
+    if(err){err.textContent="Please enter both your phone number and secret code.";err.style.display="block";}
+    return;
+  }
+  const d=getData();
+  const found=d.sellers.find(s=>s.phone===phone&&s.paymentRef===code&&s.status==="approved");
+  if(found){
+    STATE.sellerLoggedIn=found;
+    STATE.view="seller-portal";
+    STATE.sellerSection="products";
+    render();
+  } else {
+    const err=document.getElementById("slErr");
+    if(err){err.textContent="Account not found or not approved yet. Check your phone number and secret code.";err.style.display="block";}
+  }
+}
+
+// ── SELLER PORTAL ─────────────────────────────────────────────────────────────
+function renderSellerPortal(d){
+  const seller=STATE.sellerLoggedIn;
+  const tabs=[["products","📦 Products"],["orders","🛒 Orders"],["returns","🔄 Returns"],["profile","👤 Profile"]];
+  const tabHtml=tabs.map(([id,lbl])=>`<button class="tab ${STATE.sellerSection===id?"active":""}" onclick="setSellerSection('${id}')">${lbl}</button>`).join("")+`<button class="tab" onclick="logoutSeller()" style="color:#ef4444">Logout</button>`;
+
+  let content="";
+  if(STATE.sellerSection==="products") content=renderSellerProducts(d,seller);
+  else if(STATE.sellerSection==="orders") content=renderSellerOrders(d,seller);
+  else if(STATE.sellerSection==="returns") content=renderSellerReturns(d,seller);
+  else if(STATE.sellerSection==="profile") content=renderSellerProfile(d,seller);
+
+  return `<div class="tabs">${tabHtml}</div><div style="padding:1.25rem 1rem">${content}</div>${STATE.productForm?renderProductFormModal():""}`;
+}
+
+function logoutSeller(){STATE.sellerLoggedIn=null;STATE.view="shop";render();}
+
+function renderSellerProducts(d,seller){
+  const mine=d.products.filter(p=>p.sellerId===seller.id);
+  const cards=mine.length===0?`<div style="color:#94a3b8;text-align:center;padding:2rem">No products yet. Add your first ${seller.category} product!</div>`:
+    mine.map(p=>{
+      const img=p.img?`<img src="${esc(p.img)}" onerror="this.src=''" alt="" style="width:100%;height:120px;object-fit:cover;display:block">`:`<div style="width:100%;height:120px;background:#1e293b;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.75rem">No Photo</div>`;
+      return `<div class="card"><div>${img}</div><div style="padding:0.65rem"><div style="font-weight:bold;color:#f1f5f9;font-size:0.82rem;margin-bottom:0.2rem">${esc(p.name)}</div><div style="color:#f59e0b;font-weight:bold;margin-bottom:0.5rem">${fmtPrice(p.price)}</div><div style="display:flex;gap:0.3rem">${btn("Edit","btn-outline","editProduct("+p.id+")",'padding:0.25rem 0.5rem;font-size:0.6rem')} ${btn("Del","btn-red","delProduct("+p.id+")",'padding:0.25rem 0.5rem;font-size:0.6rem')}</div></div></div>`;
+    }).join("");
+  return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+    <div><h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold">My Products</h2><div style="color:#94a3b8;font-size:0.68rem">${mine.length} item(s)</div></div>
+    ${btn("+ Add Product","btn-gold","openProductForm()",'padding:0.4rem 0.9rem;font-size:0.7rem')}
+  </div>
+  <div style="background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:0.85rem;margin-bottom:1.1rem;display:flex;gap:0.6rem">
+    <span style="font-size:1.2rem;flex-shrink:0">🔒</span>
+    <div><div style="color:#ef4444;font-weight:bold;font-size:0.82rem;margin-bottom:0.2rem">One Category Rule — ${esc(seller.category)} Only</div>
+    <div style="color:#94a3b8;font-size:0.75rem;line-height:1.6">You can ONLY list <strong style="color:#f1f5f9">${esc(seller.category)}</strong> products. Selling other categories = account deleted.</div></div>
+  </div>
+  <div class="grid2">${cards}</div>`;
+}
+
+function renderSellerOrders(d,seller){
+  const mine=d.orders.filter(o=>o.sellerId===seller.id);
+  if(!mine.length) return`<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">My Orders</h2><div style="color:#94a3b8;text-align:center;padding:2rem">No orders yet.</div>`;
+  return `<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">My Orders</h2>`+mine.map(o=>`
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:1rem;margin-bottom:0.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.3rem">
+        <div><strong style="color:#f1f5f9">${esc(o.productName)}</strong><div style="color:#f59e0b;font-weight:bold">${fmtPrice(o.price)}</div></div>
+        <div style="display:flex;gap:0.3rem;flex-wrap:wrap">${badge(o.status,SC[o.status]||"#94a3b8")} ${badge(o.paymentType==="cash"?"💵 Cash":"📱 Wave",o.paymentType==="cash"?"#10b981":"#3b82f6")}</div>
+      </div>
+      <div style="font-size:0.8rem;color:#94a3b8;line-height:1.8"><strong style="color:#f1f5f9">Buyer:</strong> ${esc(o.buyerName)}<br><strong style="color:#f1f5f9">Phone:</strong> ${esc(o.buyerPhone)}<br><strong style="color:#f1f5f9">Address:</strong> ${esc(o.buyerAddress)}${o.buyerNote?`<br><strong style="color:#f1f5f9">Note:</strong> ${esc(o.buyerNote)}`:""}</div>
+      <div style="font-size:0.68rem;color:#94a3b8;margin-top:0.4rem">${o.date}</div>
+    </div>`).join("");
+}
+
+function renderSellerReturns(d,seller){
+  const mine=(d.returns||[]).filter(r=>r.sellerName===seller.shopName);
+  if(!mine.length) return`<h2 style="color:#8b5cf6;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">🔄 Return Requests</h2><div style="color:#94a3b8;text-align:center;padding:2rem">No return requests.</div>`;
+  return`<h2 style="color:#8b5cf6;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">🔄 Return Requests</h2>`+mine.map(r=>`
+    <div style="background:#111827;border:1px solid rgba(139,92,246,0.3);border-radius:8px;padding:1rem;margin-bottom:0.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;flex-wrap:wrap;gap:0.3rem"><strong style="color:#f1f5f9">${esc(r.productName)}</strong>${badge(r.status,SC[r.status]||"#94a3b8")}</div>
+      <div style="font-size:0.8rem;color:#94a3b8;line-height:1.8"><strong style="color:#f1f5f9">Buyer:</strong> ${esc(r.buyerName)}<br><strong style="color:#f1f5f9">Reason:</strong> ${esc(r.reason)}</div>
+      ${r.adminReply?`<div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0.5rem 0.75rem;font-size:0.78rem;color:#cbd5e1;margin-top:0.5rem"><strong style="color:#10b981">Admin Decision:</strong> ${esc(r.adminReply)}</div>`:""}
+    </div>`).join("");
+}
+
+function renderSellerProfile(d,seller){
+  const myDelReq=(d.deleteRequests||[]).find(r=>r.sellerId===seller.id&&r.status==="pending");
+  const fields=[["Shop Name",seller.shopName],["Owner",seller.name],["Phone",seller.phone],["Category",seller.category],["Wave Number",seller.waveNumber||"Not set"],["Login Code",seller.paymentRef],["Joined",seller.joinDate]];
+  return`<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">My Profile</h2>
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:1.25rem">
+      <div style="margin-bottom:1rem">
+        <label class="lb">Profile Photo</label>
+        <div style="display:flex;align-items:center;gap:1rem">
+          <div id="avatarPreview" style="width:80px;height:80px;border-radius:50%;overflow:hidden;border:3px solid rgba(245,158,11,0.4);cursor:pointer;flex-shrink:0;background:#1e293b;display:flex;align-items:center;justify-content:center" onclick="document.getElementById('avatarInput').click()">
+            ${seller.avatar?`<img src="${esc(seller.avatar)}" style="width:100%;height:100%;object-fit:cover" onerror="this.src=''">`:`<span style="font-size:2rem">👤</span>`}
+          </div>
+          <div><div style="color:#f1f5f9;font-weight:bold">${esc(seller.name)}</div><div style="color:#94a3b8;font-size:0.75rem">${esc(seller.shopName)}</div><button onclick="document.getElementById('avatarInput').click()" style="color:#f59e0b;background:none;border:none;cursor:pointer;font-size:0.75rem;margin-top:0.25rem">📷 Change Photo</button></div>
+        </div>
+        <input type="file" id="avatarInput" accept="image/*" capture="environment" onchange="uploadAvatar(this)" style="display:none">
+      </div>
+      ${fields.map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:0.5rem 0;border-top:1px solid rgba(255,255,255,0.06);font-size:0.82rem"><span style="color:#94a3b8">${l}</span><span style="color:#f1f5f9;font-weight:bold">${esc(String(v))}</span></div>`).join("")}
+      <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap">${badge(seller.status,SC[seller.status]||"#94a3b8")} ${seller.acceptsOnline?badge("📱 Wave","#3b82f6"):""} ${seller.acceptsCash?badge("💵 Cash","#10b981"):""}</div>
+      <div style="margin-top:1.25rem;border-top:1px solid rgba(255,255,255,0.06);padding-top:1rem">
+        ${myDelReq?`<div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:0.75rem;font-size:0.8rem;color:#cbd5e1">⏳ Account deletion request is pending admin approval.</div>`:`<div style="color:#94a3b8;font-size:0.78rem;margin-bottom:0.6rem;line-height:1.6">⚠ To delete your account, admin must approve. All your products and data will be removed.</div>${btn("Request Account Deletion","btn-red btn-full","requestDeletion()",'font-size:0.7rem')}`}
+      </div>
+    </div>`;
+}
+
+function uploadAvatar(input){
+  const file=input.files[0];if(!file)return;
+  if(file.size>5*1024*1024){toast("Image too large. Max 5MB.","#ef4444");return;}
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=ev.target.result;
+    const d=getData();
+    d.sellers=d.sellers.map(s=>s.id===STATE.sellerLoggedIn.id?{...s,avatar:img}:s);
+    saveData(d);STATE.sellerLoggedIn={...STATE.sellerLoggedIn,avatar:img};
+    toast("Profile photo updated!");render();
+  };
+  reader.readAsDataURL(file);
+}
+
+function requestDeletion(){
+  if(!confirm("Request account deletion? This will be reviewed by admin."))return;
+  const d=getData();
+  d.deleteRequests=d.deleteRequests||[];
+  d.deleteRequests.push({id:Date.now(),sellerId:STATE.sellerLoggedIn.id,sellerName:STATE.sellerLoggedIn.shopName,phone:STATE.sellerLoggedIn.phone,status:"pending",date:today()});
+  saveData(d);toast("Deletion request sent to admin.");render();
+}
+
+// ── PRODUCT FORM ──────────────────────────────────────────────────────────────
+function openProductForm(){STATE.productForm={name:"",price:"",category:STATE.sellerLoggedIn.category,img:"",imgData:"",desc:"",stock:"1"};render();}
+function editProduct(id){const d=getData();const p=d.products.find(x=>x.id===id);if(p)STATE.productForm={...p};render();}
+function delProduct(id){if(!confirm("Remove this product?"))return;const d=getData();d.products=d.products.filter(p=>p.id!==id);saveData(d);toast("Removed.");render();}
+
+function renderProductFormModal(){
+  const f=STATE.productForm;
+  const imgPreview=f.img?`<div style="position:relative;margin-bottom:0.5rem"><img src="${esc(f.img)}" onerror="this.src=''" style="width:100%;height:160px;object-fit:cover;border-radius:8px;display:block"><button onclick="clearProductImg()" style="position:absolute;top:4px;right:4px;background:#ef4444;color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-weight:bold">✕</button></div>`:
+    `<div class="upload-box" onclick="document.getElementById('prodImgInput').click()" style="margin-bottom:0.5rem"><div style="font-size:2rem;margin-bottom:0.3rem">📷</div><div style="color:#f59e0b;font-weight:bold;font-size:0.88rem">Tap to add photo</div><div style="color:#94a3b8;font-size:0.72rem">Camera or Gallery · Max 5MB</div></div>`;
+  return `<div style="position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:1000;display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto" onclick="event.target===this&&closeProductForm()">
+    <div style="background:#111827;border:1px solid rgba(245,158,11,0.25);border-radius:12px;padding:1.5rem;max-width:520px;width:100%;max-height:90vh;overflow-y:auto" onclick="event.stopPropagation()">
+      <h3 style="color:#f59e0b;font-size:1.1rem;margin-bottom:1rem;font-weight:bold">${f.id?"Edit Product":"Add New Product"}</h3>
+      <div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:6px;padding:0.65rem 0.85rem;margin-bottom:1rem;display:flex;gap:0.5rem;align-items:center">
+        <span>🔒</span><div><div style="color:#f59e0b;font-weight:bold;font-size:0.78rem">Category Locked: ${esc(STATE.sellerLoggedIn.category)}</div><div style="color:#94a3b8;font-size:0.7rem">You can only list items from this category.</div></div>
+      </div>
+      ${imgPreview}
+      <input type="file" id="prodImgInput" accept="image/*" capture="environment" onchange="uploadProductImg(this)" style="display:none">
+      <div class="fg"><label class="lb">Product Name *</label><input class="fi" id="pfName" value="${esc(f.name)}" placeholder="e.g. Blue Kaftan"></div>
+      <div class="fg"><label class="lb">Price (GMD) *</label><input class="fi" id="pfPrice" value="${esc(f.price)}" placeholder="850" type="number"></div>
+      <div class="fg"><label class="lb">Description *</label><textarea class="ft" id="pfDesc" rows="3" placeholder="Describe your product...">${esc(f.desc)}</textarea></div>
+      <div class="fg"><label class="lb">Stock Quantity</label><input class="fi" id="pfStock" value="${esc(f.stock||"1")}" type="number" placeholder="1"></div>
+      <div style="display:flex;gap:0.75rem">
+        ${btn("Save Product","btn-gold","saveProduct()",'flex:1')}
+        ${btn("Cancel","btn-outline","closeProductForm()")}
+      </div>
+    </div>
+  </div>`;
+}
+
+function uploadProductImg(input){
+  const file=input.files[0];if(!file)return;
+  if(file.size>5*1024*1024){toast("Image too large. Max 5MB.","#ef4444");return;}
+  const reader=new FileReader();
+  reader.onload=ev=>{STATE.productForm={...STATE.productForm,img:ev.target.result};render();};
+  reader.readAsDataURL(file);
+}
+function clearProductImg(){STATE.productForm={...STATE.productForm,img:""};render();}
+function closeProductForm(){STATE.productForm=null;render();}
+
+function saveProduct(){
+  const name=document.getElementById("pfName")?.value.trim();
+  const price=document.getElementById("pfPrice")?.value.trim();
+  const desc=document.getElementById("pfDesc")?.value.trim();
+  const stock=document.getElementById("pfStock")?.value||"1";
+  if(!name||!price||!desc){toast("Please fill all required fields.","#ef4444");return;}
+  const f=STATE.productForm;
+  const d=getData();
+  const prod={...f,name,price,desc,stock,category:STATE.sellerLoggedIn.category};
+  if(f.id){d.products=d.products.map(p=>p.id===f.id?prod:p);}
+  else{d.products.push({...prod,id:Date.now(),status:"active",sellerId:STATE.sellerLoggedIn.id,sellerName:STATE.sellerLoggedIn.shopName});}
+  saveData(d);STATE.productForm=null;toast(f.id?"Product updated!":"Product listed!");render();
+}
+
+// ── ADMIN LOGIN ───────────────────────────────────────────────────────────────
+function renderAdminLogin(){
+  return `<div style="max-width:360px;margin:0 auto;padding:3rem 1.25rem">
+    <button onclick="goHome()" style="color:#f59e0b;background:none;border:none;cursor:pointer;font-size:0.82rem;margin-bottom:1.25rem">← Back</button>
+    <div style="text-align:center;margin-bottom:1.5rem"><div style="font-size:2.5rem;margin-bottom:0.5rem">🔐</div>
+    <h2 style="color:#f59e0b;font-size:1.3rem;font-weight:bold">Admin Login</h2></div>
+    <div class="fg"><label class="lb">Admin Password</label><input class="fi" id="apw" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')doAdminLogin()"></div>
+    <div id="apwErr" style="color:#ef4444;font-size:0.78rem;margin-bottom:0.75rem;display:none"></div>
+    ${btn("Login as Admin","btn-gold btn-full","doAdminLogin()")}
+  </div>`;
+}
+// Security: track failed login attempts
+let adminFailedAttempts=0;
+let adminLockTime=0;
+
+function doAdminLogin(){
+  const now=Date.now();
+  // Check if locked out
+  if(adminFailedAttempts>=5&&now-adminLockTime<300000){
+    const remaining=Math.ceil((300000-(now-adminLockTime))/60000);
+    const e=document.getElementById("apwErr");
+    if(e){e.textContent="Too many attempts. Try again in "+remaining+" minute(s).";e.style.display="block";}
+    return;
+  }
+  const pw=document.getElementById("apw")?.value.trim();
+  const ADMIN_PW="gbc2026";
+  const d=getData();
+  const correctPw=d.adminPassword||ADMIN_PW;
+  if(pw===ADMIN_PW||pw===correctPw){
+    adminFailedAttempts=0;
+    STATE.adminLoggedIn=true;
+    STATE.view="admin";
+    STATE.adminSection="dashboard";
+    render();
+    const nc=getNotifCount();
+    if(nc>0) setTimeout(()=>toast("🔔 You have "+nc+" new registration(s) pending!","#ef4444"),500);
+  } else {
+    adminFailedAttempts++;
+    adminLockTime=now;
+    const remaining=5-adminFailedAttempts;
+    const e=document.getElementById("apwErr");
+    if(e){
+      if(remaining<=0){
+        e.textContent="Too many wrong attempts. Locked for 5 minutes.";
+      } else {
+        e.textContent="Wrong password. "+remaining+" attempt(s) remaining.";
+      }
+      e.style.display="block";
+    }
+  }
+}
+
+// ── ADMIN PANEL ───────────────────────────────────────────────────────────────
+function renderAdminPanel(d){
+  const pending=d.sellerApplications.filter(a=>a.status==="pending");
+  const openC=(d.complaints||[]).filter(c=>c.status==="open");
+  const pendR=(d.returns||[]).filter(r=>r.status==="pending");
+  const pendDel=(d.deleteRequests||[]).filter(r=>r.status==="pending");
+  const approved=d.sellers.filter(s=>s.status==="approved");
+
+  const pendingRestApps=(d.restaurantApplications||[]).filter(a=>a.status==="pending");
+  const navItems=[
+    {id:"dashboard",lbl:"📊 Dashboard"},
+    {id:"applications",lbl:`📋 Apps${pending.length?` (${pending.length})`:""}`},
+    {id:"restaurants",lbl:`🍽 Restaurants${pendingRestApps.length?` (${pendingRestApps.length})`:""}`},
+    {id:"sellers",lbl:"🏪 Sellers"},
+    {id:"products",lbl:"📦 Products"},
+    {id:"orders",lbl:"🛒 Orders"},
+    {id:"returns",lbl:`🔄${pendR.length?` (${pendR.length})`:""}`},
+    {id:"complaints",lbl:`📢${openC.length?` (${openC.length})`:""}`},
+    {id:"deletes",lbl:`🗑${pendDel.length?` (${pendDel.length})`:""}`},
+    {id:"settings",lbl:"⚙ Settings"},
+  ];
+  const tabs=navItems.map(n=>`<button class="tab ${STATE.adminSection===n.id?"active":""}" onclick="setAdminSection('${n.id}')">${n.lbl}</button>`).join("")+`<button class="tab" onclick="logoutAdmin()" style="color:#ef4444">Logout</button>`;
+
+  let content="";
+  if(STATE.adminSection==="dashboard") content=renderAdminDash(d,pending,openC,pendR,pendDel,approved);
+  else if(STATE.adminSection==="applications") content=renderAdminApps(d,pending);
+  else if(STATE.adminSection==="restaurants") content=renderAdminRestaurants(d);
+  else if(STATE.adminSection==="sellers") content=renderAdminSellers(d);
+  else if(STATE.adminSection==="products") content=renderAdminProducts(d);
+  else if(STATE.adminSection==="orders") content=renderAdminOrders(d);
+  else if(STATE.adminSection==="returns") content=renderAdminReturns(d);
+  else if(STATE.adminSection==="complaints") content=renderAdminComplaints(d);
+  else if(STATE.adminSection==="deletes") content=renderAdminDeletes(d);
+  else if(STATE.adminSection==="settings") content=renderAdminSettings(d);
+
+  return `<div class="tabs">${tabs}</div><div style="padding:1.25rem 1rem">${content}</div>`;
+}
+function logoutAdmin(){STATE.adminLoggedIn=false;STATE.view="shop";render();}
+
+function renderAdminDash(d,pending,openC,pendR,pendDel,approved){
+  const pendingRestApps=(d.restaurantApplications||[]).filter(a=>a.status==="pending");
+  const approvedRests=(d.restaurants||[]).filter(r=>r.status==="approved");
+  const stats=[["Sellers",d.sellers.length,"#f59e0b"],["Approved",approved.length,"#10b981"],["Restaurants",approvedRests.length,"#e85d04"],["Rest Apps",pendingRestApps.length,"#e85d04"],["Products",d.products.length,"#3b82f6"],["Orders",d.orders.length,"#10b981"],["Returns",pendR.length,"#8b5cf6"],["Complaints",openC.length,"#ef4444"],["Revenue",`D${(approved.length*Number(d.settings.listingFee)+(approvedRests.length*Number(d.settings.restaurantFee||150))).toLocaleString()}`,"#f59e0b"]];
+  const statCards=stats.map(([l,v,c])=>`<div class="stat-card"><div style="font-size:1.3rem;font-weight:900;color:${c}">${v}</div><div style="font-size:0.58rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em">${l}</div></div>`).join("");
+  return `<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1.1rem">Dashboard</h2>
+    <div class="grid3" style="margin-bottom:1.5rem">${statCards}</div>
+    ${pending.length?`<div class="ibox"><div style="color:#f59e0b;font-weight:bold;margin-bottom:0.4rem">⚠ ${pending.length} seller application(s)</div>${btn("Review Now","btn-gold","setAdminSection('applications')",'padding:0.4rem 1rem;font-size:0.7rem')}</div>`:""}
+    ${pendingRestApps.length?`<div style="background:rgba(232,93,4,0.08);border:1px solid rgba(232,93,4,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem"><div style="color:#e85d04;font-weight:bold;margin-bottom:0.4rem">🍽 ${pendingRestApps.length} restaurant application(s)</div>${btn("Review","btn-full","setAdminSection('restaurants')",'background:#e85d04;color:#fff;border-color:#e85d04;padding:0.4rem 1rem;font-size:0.7rem')}</div>`:""}
+    ${pendR.length?`<div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem"><div style="color:#8b5cf6;font-weight:bold;margin-bottom:0.4rem">🔄 ${pendR.length} return request(s)</div>${btn("Review","btn-purple","setAdminSection('returns')",'padding:0.4rem 1rem;font-size:0.7rem')}</div>`:""}
+    ${openC.length?`<div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:1rem;margin-bottom:0.75rem"><div style="color:#ef4444;font-weight:bold;margin-bottom:0.4rem">📢 ${openC.length} open complaint(s)</div>${btn("View","btn-red","setAdminSection('complaints')",'padding:0.4rem 1rem;font-size:0.7rem')}</div>`:""}
+    ${pendDel.length?`<div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);border-radius:8px;padding:1rem"><div style="color:#ef4444;font-weight:bold;margin-bottom:0.4rem">🗑 ${pendDel.length} deletion request(s)</div>${btn("Review","btn-red","setAdminSection('deletes')",'padding:0.4rem 1rem;font-size:0.7rem')}</div>`:""}`;
+}
+
+function renderAdminRestaurants(d){
+  const apps=(d.restaurantApplications||[]).filter(a=>a.status==="pending");
+  const rests=d.restaurants||[];
+
+  const appCards=apps.length===0?"":
+    `<h3 style="color:#e85d04;font-size:1rem;font-weight:bold;margin-bottom:0.75rem">📋 Pending Applications (${apps.length})</h3>`+
+    apps.map(app=>`
+    <div style="background:#111827;border:1px solid rgba(232,93,4,0.3);border-radius:10px;padding:1.1rem;margin-bottom:0.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.6rem;flex-wrap:wrap;gap:0.3rem">
+        <div><strong style="color:#f1f5f9">${esc(app.name)}</strong><div style="color:#94a3b8;font-size:0.78rem">${esc(app.ownerName)} · ${esc(app.phone)}</div></div>
+        ${badge("Pending","#e85d04")}
+      </div>
+      <div style="font-size:0.8rem;color:#94a3b8;line-height:1.8;margin-bottom:0.75rem">
+        Cuisine: <strong style="color:#f1f5f9">${esc(app.cuisine)}</strong><br>
+        Location: ${esc(app.location)}<br>
+        Hours: ${app.openTime} – ${app.closeTime}<br>
+        Delivery: ${esc(app.deliveryOption)}
+      </div>
+      <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:0.85rem;margin-bottom:1rem">
+        <div style="color:#10b981;font-weight:bold;font-size:0.78rem;margin-bottom:0.4rem">🔑 Auto-Generated Login Code</div>
+        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+          <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(16,185,129,0.4);border-radius:6px;padding:0.5rem 1rem;font-size:1.1rem;font-weight:900;color:#10b981;letter-spacing:0.15em;font-family:monospace">${esc(app.paymentRef)}</div>
+          <button onclick="copyCode('${esc(app.paymentRef)}')" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);border-radius:6px;padding:0.4rem 0.8rem;color:#10b981;cursor:pointer;font-size:0.72rem;font-weight:bold;font-family:inherit">📋 Copy</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        ${btn("✓ Approve Restaurant","btn-green","approveRestaurantApp("+app.id+")",'flex:1')}
+        ${btn("Reject","btn-red","rejectRestaurantApp("+app.id+")")}
+      </div>
+    </div>`).join("");
+
+  const restCards=rests.length===0?`<div style="color:#94a3b8;text-align:center;padding:2rem">No approved restaurants yet.</div>`:
+    rests.map(r=>`
+    <div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:0.9rem;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.75rem;margin-bottom:0.6rem;align-items:center">
+        <div style="width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid rgba(232,93,4,0.4);flex-shrink:0;background:#1e293b;display:flex;align-items:center;justify-content:center">
+          ${r.avatar?`<img src="${esc(r.avatar)}" onerror="this.src=''" style="width:100%;height:100%;object-fit:cover">`:`<span>🍽</span>`}
+        </div>
+        <div style="flex:1">
+          <strong style="color:#f1f5f9;font-size:0.88rem">${esc(r.name)}</strong>
+          <div style="color:#94a3b8;font-size:0.75rem">${esc(r.ownerName)} · ${esc(r.phone)}</div>
+          <div style="color:#e85d04;font-size:0.72rem">${esc(r.cuisine)} · ${esc(r.location)}</div>
+        </div>
+      </div>
+      <div style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:6px;padding:0.6rem 0.85rem;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+        <div style="flex:1"><div style="font-size:0.62rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.15rem">Login Code</div><div style="font-family:monospace;font-weight:900;color:#f59e0b;font-size:0.95rem;letter-spacing:0.1em">${esc(r.paymentRef)}</div></div>
+        <button onclick="copyCode('${esc(r.paymentRef)}')" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:5px;padding:0.3rem 0.6rem;color:#f59e0b;cursor:pointer;font-size:0.65rem;font-weight:bold;font-family:inherit">📋 Copy</button>
+        <a href="${waLink(r.phone,buildWAMsg({...r,shopName:r.name},d.settings.appName))}" target="_blank" style="background:#25D36622;border:1px solid #25D36655;border-radius:5px;padding:0.3rem 0.65rem;color:#25D366;font-size:0.65rem;font-weight:bold;text-decoration:none">📱 WhatsApp</a>
+      </div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+        ${badge(r.status,SC[r.status]||"#94a3b8")}
+        ${r.status!=="approved"?btn("Approve","btn-green","adminApproveRest("+r.id+")",'padding:0.25rem 0.6rem;font-size:0.62rem'):""}
+        ${r.status==="approved"?btn("Suspend","btn-outline","adminSuspendRest("+r.id+")",'padding:0.25rem 0.6rem;font-size:0.62rem'):""}
+        ${btn("Remove","btn-red","adminRemoveRest("+r.id+")",'padding:0.25rem 0.6rem;font-size:0.62rem')}
+      </div>
+    </div>`).join("");
+
+  return `<h2 style="color:#e85d04;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">🍽 Restaurants</h2>
+    ${appCards}
+    <h3 style="color:#f59e0b;font-size:1rem;font-weight:bold;margin-bottom:0.75rem;margin-top:${apps.length?"1.25rem":"0"}">Approved Restaurants (${rests.filter(r=>r.status==="approved").length})</h3>
+    ${restCards}`;
+}
+
+function approveRestaurantApp(id){
+  const d=getData();
+  const app=(d.restaurantApplications||[]).find(a=>a.id===id);if(!app)return;
+  const newRest={...app,id:Date.now(),status:"approved",joinDate:today(),avatar:"",menu:app.menu||[]};
+  d.restaurants=d.restaurants||[];
+  d.restaurants.push(newRest);
+  d.restaurantApplications=(d.restaurantApplications||[]).filter(a=>a.id!==id);
+  saveData(d);
+  toast("Restaurant approved! Sending WhatsApp...","#10b981");
+  const msg=buildWAMsg({...newRest,shopName:newRest.name},d.settings.appName);
+  setTimeout(()=>window.open(waLink(newRest.phone,msg),"_blank"),800);
+  render();
+}
+function rejectRestaurantApp(id){
+  if(!confirm("Reject this application?"))return;
+  const d=getData();d.restaurantApplications=(d.restaurantApplications||[]).filter(a=>a.id!==id);saveData(d);toast("Rejected.");render();
+}
+function adminApproveRest(id){const d=getData();d.restaurants=(d.restaurants||[]).map(r=>r.id===id?{...r,status:"approved"}:r);saveData(d);toast("Approved!");render();}
+function adminSuspendRest(id){const d=getData();d.restaurants=(d.restaurants||[]).map(r=>r.id===id?{...r,status:"rejected"}:r);saveData(d);toast("Suspended.");render();}
+function adminRemoveRest(id){if(!confirm("Remove this restaurant?"))return;const d=getData();d.restaurants=(d.restaurants||[]).filter(r=>r.id!==id);saveData(d);toast("Removed.");render();}
+
+
+function renderAdminApps(d,pending){
+  if(!pending.length) return`<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1.1rem">Applications</h2><div style="color:#94a3b8;text-align:center;padding:2rem">No pending applications.</div>`;
+  return`<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:0.5rem">Applications</h2>
+    <p style="color:#94a3b8;font-size:0.78rem;margin-bottom:1.1rem">Each seller has an auto-generated code. After approval, tap <strong style="color:#10b981">Send WhatsApp</strong>.</p>`+
+    pending.map(app=>`
+    <div style="background:#111827;border:1px solid rgba(245,158,11,0.25);border-radius:10px;padding:1.1rem;margin-bottom:0.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.6rem;flex-wrap:wrap;gap:0.3rem">
+        <div><strong style="color:#f1f5f9">${esc(app.shopName)}</strong><div style="color:#94a3b8;font-size:0.78rem">${esc(app.name)} · ${esc(app.phone)}</div></div>
+        ${badge("Pending","#f59e0b")}
+      </div>
+      <div style="font-size:0.8rem;color:#94a3b8;line-height:1.8;margin-bottom:0.75rem">
+        Category: <strong style="color:#f1f5f9">${esc(app.category)}</strong><br>
+        Payment: ${esc(app.paymentMethod)}<br>
+        Transaction Ref: <strong style="color:#f59e0b">${esc(app.transactionRef||"Not provided")}</strong><br>
+        Accepts: ${app.acceptsOnline?`📱 Wave (${esc(app.waveNumber||"not set")}) `:""}${app.acceptsCash?"💵 Cash":""}<br>
+      </div>
+      <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:8px;padding:0.85rem;margin-bottom:1rem">
+        <div style="color:#10b981;font-weight:bold;font-size:0.78rem;margin-bottom:0.4rem">🔑 Auto-Generated Login Code</div>
+        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+          <div style="background:rgba(0,0,0,0.3);border:1px solid rgba(16,185,129,0.4);border-radius:6px;padding:0.5rem 1rem;font-size:1.1rem;font-weight:900;color:#10b981;letter-spacing:0.15em;font-family:monospace">${esc(app.paymentRef)}</div>
+          <button onclick="copyCode('${esc(app.paymentRef)}')" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);border-radius:6px;padding:0.4rem 0.8rem;color:#10b981;cursor:pointer;font-size:0.72rem;font-weight:bold;font-family:inherit">📋 Copy</button>
+        </div>
+        <div style="color:#94a3b8;font-size:0.7rem;margin-top:0.35rem">This is the seller's secret login code. Send it to them after approval.</div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        ${btn("✓ Approve & Open Shop","btn-green","approveApp("+app.id+")",'flex:1')}
+        ${btn("Reject","btn-red","rejectApp("+app.id+")")}
+      </div>
+    </div>`).join("");
+}
+
+function copyCode(code){
+  if(navigator.clipboard){navigator.clipboard.writeText(code).then(()=>toast("Code copied! ✓","#10b981"));}
+  else{toast("Code: "+code,"#10b981");}
+}
+
+function approveApp(id){
+  const d=getData();
+  const app=d.sellerApplications.find(a=>a.id===id);if(!app)return;
+  const newSeller={...app,id:Date.now(),status:"approved",joinDate:today(),avatar:""};
+  d.sellers.push(newSeller);
+  d.sellerApplications=d.sellerApplications.filter(a=>a.id!==id);
+  saveData(d);
+  toast("Shop opened! Tap Send WhatsApp to notify the seller.","#10b981");
+  // Open WhatsApp automatically
+  const msg=buildWAMsg(newSeller,d.settings.appName);
+  setTimeout(()=>window.open(waLink(newSeller.phone,msg),"_blank"),800);
+  render();
+}
+
+function rejectApp(id){
+  if(!confirm("Reject this application?"))return;
+  const d=getData();d.sellerApplications=d.sellerApplications.filter(a=>a.id!==id);saveData(d);toast("Rejected.");render();
+}
+
+function renderAdminSellers(d){
+  return`<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">All Sellers</h2>`+
+  (d.sellers.length===0?`<div style="color:#94a3b8;text-align:center;padding:2rem">No sellers yet.</div>`:"")+
+  d.sellers.map(s=>{
+    const msg=buildWAMsg(s,d.settings.appName);
+    return`<div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:0.9rem;margin-bottom:0.75rem">
+      <div style="display:flex;gap:0.75rem;margin-bottom:0.6rem;align-items:center">
+        <div style="width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid rgba(245,158,11,0.4);flex-shrink:0;background:#1e293b;display:flex;align-items:center;justify-content:center">
+          ${s.avatar?`<img src="${esc(s.avatar)}" onerror="this.src=''" style="width:100%;height:100%;object-fit:cover">`:`<span>👤</span>`}
+        </div>
+        <div style="flex:1"><strong style="color:#f1f5f9;font-size:0.88rem">${esc(s.shopName)}</strong><div style="color:#94a3b8;font-size:0.75rem">${esc(s.name)} · ${esc(s.phone)}</div><div style="font-size:0.68rem;margin-top:0.15rem">${s.acceptsOnline?`<span style="color:#3b82f6">📱 Wave: ${esc(s.waveNumber||"not set")} </span>`:""} ${s.acceptsCash?`<span style="color:#10b981">💵 Cash</span>`:""}</div></div>
+      </div>
+      <div style="background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.2);border-radius:6px;padding:0.6rem 0.85rem;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+        <div style="flex:1"><div style="font-size:0.62rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.15rem">Login Code</div><div style="font-family:monospace;font-weight:900;color:#f59e0b;font-size:0.95rem;letter-spacing:0.1em">${esc(s.paymentRef)}</div></div>
+        <button onclick="copyCode('${esc(s.paymentRef)}')" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);border-radius:5px;padding:0.3rem 0.6rem;color:#f59e0b;cursor:pointer;font-size:0.65rem;font-weight:bold;font-family:inherit">📋 Copy</button>
+        <a href="${waLink(s.phone,msg)}" target="_blank" style="background:#25D36622;border:1px solid #25D36655;border-radius:5px;padding:0.3rem 0.65rem;color:#25D366;font-size:0.65rem;font-weight:bold;text-decoration:none">📱 WhatsApp</a>
+      </div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center">
+        ${badge(s.status,SC[s.status]||"#94a3b8")}
+        ${s.status!=="approved"?btn("Approve","btn-green","adminApproveSeller("+s.id+")",'padding:0.25rem 0.6rem;font-size:0.62rem'):""}
+        ${s.status==="approved"?btn("Suspend","btn-outline","adminSuspendSeller("+s.id+")",'padding:0.25rem 0.6rem;font-size:0.62rem'):""}
+        ${btn("Remove","btn-red","adminRemoveSeller("+s.id+")",'padding:0.25rem 0.6rem;font-size:0.62rem')}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function adminApproveSeller(id){const d=getData();d.sellers=d.sellers.map(s=>s.id===id?{...s,status:"approved"}:s);saveData(d);toast("Approved!");render();}
+function adminSuspendSeller(id){const d=getData();d.sellers=d.sellers.map(s=>s.id===id?{...s,status:"rejected"}:s);saveData(d);toast("Suspended.");render();}
+function adminRemoveSeller(id){if(!confirm("Remove this seller permanently?"))return;const d=getData();d.sellers=d.sellers.filter(s=>s.id!==id);d.products=d.products.filter(p=>p.sellerId!==id);saveData(d);toast("Removed.");render();}
+
+function renderAdminProducts(d){
+  const violations=d.sellers.filter(s=>d.products.some(p=>p.sellerId===s.id&&p.category!==s.category));
+  const alert=violations.length?`<div style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.4);border-radius:8px;padding:1rem;margin-bottom:1rem"><div style="color:#ef4444;font-weight:bold;margin-bottom:0.5rem">⚠ Category Violation!</div>${violations.map(s=>`<div style="font-size:0.8rem;color:#cbd5e1;margin-bottom:0.4rem"><strong style="color:#f1f5f9">${esc(s.shopName)}</strong> has products outside their category (${esc(s.category)}). ${btn("Suspend","btn-red","adminSuspendSeller("+s.id+")",'padding:0.2rem 0.6rem;font-size:0.6rem;margin-left:0.4rem')}</div>`).join("")}</div>`:"";
+  return`<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">All Products (${d.products.length})</h2>${alert}`+
+  d.products.map(p=>{
+    const seller=d.sellers.find(s=>s.id===p.sellerId);
+    const mixed=seller&&p.category!==seller.category;
+    return`<div style="background:#111827;border:1px solid ${mixed?"rgba(239,68,68,0.5)":"rgba(255,255,255,0.07)"};border-radius:8px;padding:0.8rem;margin-bottom:0.7rem;display:flex;gap:0.85rem;align-items:center">
+      <div style="width:54px;height:44px;flex-shrink:0;border-radius:4px;overflow:hidden;background:#1e293b">${p.img?`<img src="${esc(p.img)}" onerror="this.src=''" style="width:100%;height:100%;object-fit:cover">`:`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:0.65rem">?</div>`}</div>
+      <div style="flex:1;min-width:0"><div style="color:${mixed?"#ef4444":"#f1f5f9"};font-weight:bold;font-size:0.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)} ${mixed?"⚠":""}</div><div style="color:#94a3b8;font-size:0.72rem">${esc(p.sellerName)} · ${esc(p.category)}</div><div style="color:#f59e0b;font-weight:bold;font-size:0.88rem">${fmtPrice(p.price)}</div></div>
+      ${btn("Remove","btn-red","adminRemoveProduct("+p.id+")",'padding:0.3rem 0.6rem;font-size:0.62rem;flex-shrink:0')}
+    </div>`;
+  }).join("");
+}
+function adminRemoveProduct(id){const d=getData();d.products=d.products.filter(p=>p.id!==id);saveData(d);toast("Removed.");render();}
+
+function renderAdminOrders(d){
+  if(!d.orders.length) return`<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">All Orders</h2><div style="color:#94a3b8;text-align:center;padding:2rem">No orders yet.</div>`;
+  return`<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">All Orders</h2>`+
+  d.orders.map(o=>{
+    const statusBtns=["pending","processing","out for delivery","delivered","cancelled"].map(s=>`<button onclick="updateOrderStatus(${o.id},'${s}')" style="padding:0.25rem 0.55rem;background:${o.status===s?"#f59e0b":"transparent"};color:${o.status===s?"#0a0f1a":"#94a3b8"};border:1px solid ${o.status===s?"#f59e0b":"rgba(255,255,255,0.07)"};border-radius:4px;font-size:0.6rem;cursor:pointer;font-family:inherit;text-transform:capitalize">${s}</button>`).join("");
+    return`<div style="background:#111827;border:1px solid rgba(255,255,255,0.07);border-radius:8px;padding:1rem;margin-bottom:0.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.3rem">
+        <div><strong style="color:#f1f5f9">${esc(o.productName)}</strong><div style="color:#94a3b8;font-size:0.75rem">${esc(o.sellerName)}</div></div>
+        <div style="display:flex;gap:0.3rem;flex-wrap:wrap;align-items:center">${badge(o.status,SC[o.status]||"#94a3b8")} ${badge(o.paymentType==="cash"?"💵 Cash":"📱 Wave",o.paymentType==="cash"?"#10b981":"#3b82f6")} <span style="color:#f59e0b;font-weight:bold">${fmtPrice(o.price)}</span></div>
+      </div>
+      <div style="font-size:0.78rem;color:#94a3b8;line-height:1.8;margin-bottom:0.6rem"><strong style="color:#f1f5f9">Buyer:</strong> ${esc(o.buyerName)} · ${esc(o.buyerPhone)}<br><strong style="color:#f1f5f9">Delivery:</strong> ${esc(o.buyerAddress)}${o.buyerNote?`<br><strong style="color:#f1f5f9">Note:</strong> ${esc(o.buyerNote)}`:""}<br><strong style="color:#f1f5f9">Date:</strong> ${o.date}</div>
+      <div style="display:flex;gap:0.35rem;flex-wrap:wrap">${statusBtns}</div>
+    </div>`;
+  }).join("");
+}
+
+function updateOrderStatus(id,status){
+  const d=getData();
+  d.orders=d.orders.map(o=>o.id===id?{...o,status,...(status==="delivered"?{deliveredDate:today()}:{})}:o);
+  saveData(d);toast("Updated!");render();
+}
+
+function renderAdminReturns(d){
+  const returns=d.returns||[];
+  if(!returns.length) return`<h2 style="color:#8b5cf6;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">🔄 Return Requests</h2><div style="color:#94a3b8;text-align:center;padding:2rem">No return requests.</div>`;
+  return`<h2 style="color:#8b5cf6;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">🔄 Return Requests</h2>`+
+  returns.map(r=>{
+    const days=daysDiff(r.deliveredDate);
+    return`<div style="background:#111827;border:1px solid ${r.status==="pending"?"rgba(139,92,246,0.4)":"rgba(255,255,255,0.07)"};border-radius:8px;padding:1rem;margin-bottom:0.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.3rem">
+        <div><strong style="color:#f1f5f9">${esc(r.productName)}</strong><div style="color:#94a3b8;font-size:0.75rem">${esc(r.buyerName)} · ${esc(r.buyerPhone)}</div></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.25rem">${badge(r.status,SC[r.status]||"#94a3b8")}<span style="font-size:0.65rem;color:${days<=2?"#10b981":"#ef4444"}">${days<=2?`✅ Day ${days} of 2`:`⚠ Day ${days} — outside window`}</span></div>
+      </div>
+      <div style="font-size:0.8rem;color:#94a3b8;margin-bottom:0.6rem"><strong style="color:#f1f5f9">Reason:</strong> ${esc(r.reason)}</div>
+      ${r.adminReply?`<div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0.5rem 0.75rem;font-size:0.78rem;color:#cbd5e1;margin-bottom:0.5rem"><strong style="color:#10b981">Decision:</strong> ${esc(r.adminReply)}</div>`:""}
+      ${r.status==="pending"?`<div class="fg"><label class="lb">Your Decision / Reply</label><textarea class="ft" id="rreply_${r.id}" placeholder="e.g. Return approved. Please return the item." rows="2"></textarea></div>
+        <div style="display:flex;gap:0.5rem">
+          ${btn("✓ Approve Return","btn-green","resolveReturn("+r.id+",'return approved')",'flex:1;font-size:0.7rem')}
+          ${btn("✕ Reject","btn-red","resolveReturn("+r.id+",'return rejected')",'flex:1;font-size:0.7rem')}
+        </div>`:""}
+    </div>`;
+  }).join("");
+}
+
+function resolveReturn(id,status){
+  const reply=document.getElementById("rreply_"+id)?.value||status;
+  const d=getData();d.returns=(d.returns||[]).map(r=>r.id===id?{...r,status,adminReply:reply}:r);saveData(d);toast("Return "+status+"!");render();
+}
+
+function renderAdminComplaints(d){
+  const complaints=d.complaints||[];
+  if(!complaints.length) return`<h2 style="color:#ef4444;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">📢 Complaints</h2><div style="color:#94a3b8;text-align:center;padding:2rem">No complaints.</div>`;
+  return`<h2 style="color:#ef4444;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">📢 Complaints</h2>`+
+  complaints.map(c=>`
+    <div style="background:#111827;border:1px solid ${c.status==="open"?"rgba(239,68,68,0.4)":"rgba(16,185,129,0.3)"};border-radius:8px;padding:1rem;margin-bottom:0.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;flex-wrap:wrap;gap:0.3rem">
+        <div><strong style="color:#f1f5f9">${esc(c.subject)}</strong><div style="color:#94a3b8;font-size:0.75rem">${esc(c.buyerName)} · ${esc(c.buyerPhone)}</div>${c.sellerName?`<div style="color:#94a3b8;font-size:0.72rem">About: <strong style="color:#f59e0b">${esc(c.sellerName)}</strong></div>`:""}</div>
+        ${badge(c.status,SC[c.status]||"#94a3b8")}
+      </div>
+      <div style="color:#cbd5e1;font-size:0.82rem;line-height:1.6;margin-bottom:0.6rem">${esc(c.message)}</div>
+      ${c.adminReply?`<div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);border-radius:6px;padding:0.5rem 0.75rem;font-size:0.78rem;color:#cbd5e1;margin-bottom:0.5rem"><strong style="color:#10b981">Your Reply:</strong> ${esc(c.adminReply)}</div>`:""}
+      ${c.status==="open"?`<div class="fg"><label class="lb">Reply</label><textarea class="ft" id="creply_${c.id}" placeholder="Type your response..." rows="2"></textarea></div>
+        ${btn("✓ Resolve & Reply","btn-green btn-full","resolveComplaint("+c.id+")")}`:""}`).join("");
+}
+function resolveComplaint(id){
+  const reply=document.getElementById("creply_"+id)?.value||"Complaint reviewed.";
+  const d=getData();d.complaints=(d.complaints||[]).map(c=>c.id===id?{...c,status:"resolved",adminReply:reply}:c);saveData(d);toast("Resolved!");render();
+}
+
+function renderAdminDeletes(d){
+  const reqs=(d.deleteRequests||[]);
+  if(!reqs.length) return`<h2 style="color:#ef4444;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">🗑 Deletion Requests</h2><div style="color:#94a3b8;text-align:center;padding:2rem">No requests.</div>`;
+  return`<h2 style="color:#ef4444;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">🗑 Account Deletion Requests</h2>`+
+  reqs.map(r=>`
+    <div style="background:#111827;border:1px solid ${r.status==="pending"?"rgba(239,68,68,0.4)":"rgba(255,255,255,0.07)"};border-radius:8px;padding:1rem;margin-bottom:0.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.3rem">
+        <div><strong style="color:#f1f5f9">${esc(r.sellerName)}</strong><div style="color:#94a3b8;font-size:0.78rem">${esc(r.phone)} · ${r.date}</div></div>
+        ${badge(r.status,r.status==="pending"?"#ef4444":"#94a3b8")}
+      </div>
+      ${r.status==="pending"?`<div style="display:flex;gap:0.5rem">
+        ${btn("✓ Approve & Delete","btn-red","approveDeleteReq("+r.id+")",'flex:1;font-size:0.72rem')}
+        ${btn("Reject","btn-outline","rejectDeleteReq("+r.id+")",'font-size:0.72rem')}</div>`:""}
+    </div>`).join("");
+}
+function approveDeleteReq(id){
+  if(!confirm("Permanently delete this seller account?"))return;
+  const d=getData();
+  const req=(d.deleteRequests||[]).find(r=>r.id===id);if(!req)return;
+  d.sellers=d.sellers.filter(s=>s.id!==req.sellerId);
+  d.products=d.products.filter(p=>p.sellerId!==req.sellerId);
+  d.deleteRequests=(d.deleteRequests||[]).filter(r=>r.id!==id);
+  saveData(d);toast("Account deleted.");render();
+}
+function rejectDeleteReq(id){
+  const d=getData();d.deleteRequests=(d.deleteRequests||[]).map(r=>r.id===id?{...r,status:"rejected"}:r);saveData(d);toast("Rejected.");render();
+}
+
+function renderAdminSettings(d){
+  return`<h2 style="color:#f59e0b;font-size:1.2rem;font-weight:bold;margin-bottom:1rem">⚙ App Settings</h2>
+    <div class="fg"><label class="lb">App Name</label><input class="fi" id="sAppName" value="${esc(d.settings.appName)}"></div>
+    <div class="fg"><label class="lb">Tagline</label><input class="fi" id="sTagline" value="${esc(d.settings.tagline)}"></div>
+    <div class="fg"><label class="lb">Seller Listing Fee (GMD)</label><input class="fi" id="sFee" value="${esc(d.settings.listingFee)}" type="number"></div>
+    <div class="fg"><label class="lb">Restaurant Registration Fee (GMD)</label><input class="fi" id="sRestFee" value="${esc(d.settings.restaurantFee||"150")}" type="number"></div>
+    <div class="fg"><label class="lb">Your Wave Number (Protected)</label>
+    <div style="background:rgba(245,158,11,0.08);border:2px solid rgba(245,158,11,0.4);border-radius:8px;padding:0.75rem 1rem;font-size:1.1rem;font-weight:900;color:#f59e0b;letter-spacing:0.05em">📱 +220 6258096</div>
+    <div style="color:#94a3b8;font-size:0.72rem;margin-top:0.3rem">To change this number, contact the app developer.</div></div>
+    <div class="fg"><label class="lb">Bank Transfer Details</label><textarea class="ft" id="sBank" rows="2">${esc(d.settings.bankDetails)}</textarea></div>
+    <div class="fg"><label class="lb">Delivery Note</label><textarea class="ft" id="sDeliv" rows="2">${esc(d.settings.deliveryNote)}</textarea></div>
+    <div class="fg"><label class="lb">Admin Password</label><input class="fi" id="sPw" value="${esc(d.adminPassword)}" type="password"></div>
+    ${btn("Save All Settings","btn-gold","saveAdminSettings()")}`;
+}
+function saveAdminSettings(){
+  const d=getData();
+  d.settings.appName=document.getElementById("sAppName")?.value||d.settings.appName;
+  d.settings.tagline=document.getElementById("sTagline")?.value||d.settings.tagline;
+  d.settings.listingFee=document.getElementById("sFee")?.value||d.settings.listingFee;
+  d.settings.restaurantFee=document.getElementById("sRestFee")?.value||d.settings.restaurantFee||"150";
+  d.settings.waveNumber="+220 6258096"; // Protected - cannot be changed
+  d.settings.bankDetails=document.getElementById("sBank")?.value||d.settings.bankDetails;
+  d.settings.deliveryNote=document.getElementById("sDeliv")?.value||d.settings.deliveryNote;
+  d.adminPassword=document.getElementById("sPw")?.value||d.adminPassword;
+  saveData(d);toast("Settings saved!");render();
+}
+
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+async function bootApp(){
+  showLoading();
+  try{
+    const resp=await fetch(FIREBASE_URL+"/gbc.json");
+    const firebaseData=await resp.json();
+    if(firebaseData && firebaseData.settings){
+      firebaseData.settings.waveNumber="+220 6258096";
+      localStorage.setItem(KEY,JSON.stringify(firebaseData));
+    } else {
+      // First time - upload DEFAULT data to Firebase
+      const def=JSON.parse(JSON.stringify(DEFAULT));
+      await fetch(FIREBASE_URL+"/gbc.json",{
+        method:"PUT",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(def)
+      });
+      localStorage.setItem(KEY,JSON.stringify(def));
+    }
+  }catch(e){
+    console.log("Using local data");
+  }
+  hideLoading();
+  render();
+  // Poll Firebase every 10 seconds but only when safe to refresh
+  setInterval(async()=>{
+    try{
+      // Never refresh if user is typing
+      const activeEl=document.activeElement;
+      const isTyping=activeEl&&(activeEl.tagName==="INPUT"||activeEl.tagName==="TEXTAREA"||activeEl.tagName==="SELECT");
+      if(isTyping) return;
+      // Never refresh on login or form pages
+      if(STATE.modal) return;
+      if(STATE.view==="seller-register"||STATE.view==="restaurant-register") return;
+      if(STATE.view==="seller-login"||STATE.view==="restaurant-login"||STATE.view==="admin-login") return;
+      if(STATE.productForm||STATE.menuForm) return;
+      // Only refresh on shop and portal pages
+      const resp=await fetch(FIREBASE_URL+"/gbc.json");
+      const d=await resp.json();
+      if(d&&d.settings){
+        d.settings.waveNumber="+220 6258096";
+        localStorage.setItem(KEY,JSON.stringify(d));
+        // Only re-render shop and admin dashboard - not portals
+        if(STATE.view==="shop"||STATE.view==="admin") render();
+      }
+    }catch{}
+  },10000);
+}
+
+if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",bootApp);
+} else {
+  bootApp();
+}
+</script>
+</body>
+</html>
